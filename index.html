@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bachateame</title>
+<meta name="description" content="Learn to feel the bachata count, and find where to dance in Serbia tonight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm, inviting, a little flirtatious; never a dance-school brochure
+   IDEA   a dance-floor plate under a Santo Domingo summer night: the count you can see and hear
+   PICTURE two footprints dancing the basic 1-2-3-tap to a groove made live in the browser
+   COLOUR night wine ground in both themes, hibiscus for the beat, mango for the tap
+   TYPE   DM Serif Display for the big words, Inter Tight for everything you read */
+:root{color-scheme:dark;--bg:#1d0714;--bg2:#2a0b1d;--ink:#fbeef2;--soft:#d6b4c2;--rule:#4a1c34;
+  --pink:#ff4d7d;--mango:#ffb347;--panel:#260a1a;--serif:"DM Serif Display",Georgia,serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--mango)}
+:focus-visible{outline:2px solid var(--mango);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6.4vw,72px)}
+h1 em{font-style:italic;color:var(--pink)}
+h2{font-size:clamp(32px,4vw,48px);margin-bottom:14px}
+h3{font-size:24px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:62ch}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--soft);margin-top:18px}
+button,select,input[type=range]{font:inherit}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:0 22px;min-height:48px;font-weight:600;background:var(--pink);color:#1d0714;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{background:var(--mango)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn.ghost:hover{border-color:var(--mango);color:var(--mango)}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .brand{font-family:var(--serif);font-size:24px;text-decoration:none;margin-right:auto}
+nav .brand span{color:var(--pink)}
+nav a:not(.brand){text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+
+/* hero: night sky and the floor */
+.hero{background:radial-gradient(120% 80% at 80% 0%,#5a1436 0%,transparent 60%),radial-gradient(80% 60% at 0% 100%,#3a0f2a 0%,transparent 70%),var(--bg);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.moon{position:absolute;right:6%;top:40px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6e0,#ffcf8a 60%,#ff9f5a);box-shadow:0 0 80px 20px rgba(255,179,71,.25);opacity:.9}
+.floor{background:linear-gradient(180deg,#3b1029,#2a0b1d);border:1px solid var(--rule);border-radius:22px;padding:18px;position:relative;box-shadow:0 30px 60px -30px #000}
+.stage{position:relative;height:240px;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 59px,rgba(255,255,255,.05) 59px 60px),linear-gradient(180deg,#4a1532,#2d0c20)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:14px;top:12px;font-size:13px;color:var(--soft)}
+.counts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:14px 0}
+.counts b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.6vw,28px);text-align:center;padding:6px 0;border-radius:10px;background:var(--panel);color:var(--soft);transition:background .12s,color .12s}
+.counts b.on{background:var(--pink);color:#1d0714}
+.counts b.tap.on{background:var(--mango)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ctrl label{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+input[type=range]{accent-color:var(--pink);width:120px}
+.bpm{font-variant-numeric:tabular-nums;min-width:3.2em;color:var(--ink)}
+
+/* learn */
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.card .k{color:var(--mango);font-size:14px;margin-bottom:4px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pad{width:100%;aspect-ratio:1.6;border-radius:22px;border:0;cursor:pointer;background:radial-gradient(circle at 50% 40%,#ff7aa0,var(--pink) 55%,#c2185b);color:#1d0714;font-family:var(--serif);font-size:clamp(30px,4vw,44px);touch-action:manipulation}
+.pad:active{transform:scale(.98)}
+.pad[disabled]{opacity:.45;cursor:default}
+.score{font-family:var(--serif);font-size:clamp(44px,6vw,64px);line-height:1;color:var(--mango);font-variant-numeric:tabular-nums}
+.taps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;min-height:28px}
+.taps span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);font-variant-numeric:tabular-nums}
+
+/* calendar */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:22px}
+.month{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:18px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mhead h3{margin:0}
+.mhead button{background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px}
+.mhead button:hover{border-color:var(--mango)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid .dow{font-size:12px;color:var(--soft);padding:4px 0}
+.day{aspect-ratio:1;border-radius:10px;border:0;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:15px;position:relative;min-height:36px}
+.day:hover{background:var(--bg2)}
+.day.out{color:#6d4558}
+.day.today{box-shadow:inset 0 0 0 1px var(--mango)}
+.day.has::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--pink)}
+.day.sel{background:var(--pink);color:#1d0714}
+.day.sel::after{background:#1d0714}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ev{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.ev:first-child{padding-top:0}
+.date{text-align:center;line-height:1}
+.date b{display:block;font-family:var(--serif);font-weight:400;font-size:36px}
+.date small{color:var(--pink);font-size:13px;font-weight:600}
+.ev h3{font-size:22px;margin-bottom:4px}
+.meta{color:var(--soft);font-size:14px;margin-bottom:8px}
+.ev .acts{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.tagc{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg2);border:1px solid var(--rule);margin-right:6px}
+.empty{color:var(--soft);padding:20px 0}
+.sample{font-size:13px;color:var(--soft);margin-top:12px}
+
+.community{background:linear-gradient(120deg,#3a0f2a,#5a1436)}
+.community .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.mixes{border-top:1px solid var(--rule)}
+.mixes .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mixes p{margin:0;color:var(--soft)}
+.vinyl{width:64px;height:64px;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);position:relative}
+.vinyl::after{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--pink)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .hero .wrap,.game,.cal-wrap,.community .wrap{grid-template-columns:minmax(0,1fr)}
+  .styles{grid-template-columns:minmax(0,1fr)}
+  .moon{display:none}
+}
+@media(max-width:600px){
+  nav a.hide{display:none}
+  .stage{height:200px}
+  .counts{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">bachatea<span>.me</span></a>
+  <a class="hide" href="#learn">Learn the count</a>
+  <a href="#events">Events</a>
+  <a class="hide" href="#community">Community</a>
+</div></nav>
+
+<header class="band hero" id="top">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>One, two, three, <em>tap.</em></h1>
+      <p class="lede">Bachata starts with the count. Press play, watch the feet and hear where the tap falls. Then find where Serbia dances this week.</p>
+      <div class="ctrl" style="margin-top:26px">
+        <a class="btn ghost" href="#events">What's on this week</a>
+      </div>
+    </div>
+
+    <div class="floor" aria-label="Interactive basic step">
+      <div class="stage">
+        <span class="hint" id="hint">Press play. Turn your sound on.</span>
+        <svg id="feet" viewBox="40 0 340 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <g id="fp"><ellipse cx="0" cy="-8" rx="17" ry="30"/><ellipse cx="0" cy="34" rx="12" ry="15"/>
+              <circle cx="-11" cy="-46" r="5"/><circle cx="-2" cy="-50" r="5.5"/><circle cx="7" cy="-48" r="5"/><circle cx="14" cy="-43" r="4.5"/><circle cx="18" cy="-36" r="4"/></g>
+          </defs>
+          <line x1="40" y1="200" x2="380" y2="200" stroke="rgba(255,255,255,.12)" stroke-dasharray="4 8"/>
+          <g id="L" fill="#ffd9e4"><use href="#fp" transform="scale(-1,1)"/></g>
+          <g id="R" fill="#ffd9e4"><use href="#fp"/></g>
+        </svg>
+      </div>
+      <div class="counts" id="counts"></div>
+      <div class="ctrl">
+        <button class="btn" id="play" type="button" aria-pressed="false">▶ Play</button>
+        <label>Style <select id="style">
+          <option value="dominican">Dominican</option>
+          <option value="sensual">Sensual</option>
+          <option value="moderna" selected>Moderna</option>
+        </select></label>
+        <span class="meta" id="src" style="margin:0;width:100%">Real band recordings in all three styles</span>
+        <label>Tempo <input type="range" id="tempo" min="100" max="140" step="1" value="125"><span class="bpm" id="bpmv">125</span></label>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="learn"><div class="wrap">
+  <h2>Three styles, one count</h2>
+  <p>Every bachata style lives on the same eight counts: three steps and a tap, then the same to the other side. What changes is what the body does in between.</p>
+  <div class="styles" id="styles"></div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap game">
+  <div>
+    <h2>Can you find the one?</h2>
+    <p>Press play above, then tap the pad on every count of <b>1</b>. After eight taps you get your average timing. Good social dancers land within about 60 ms.</p>
+    <div class="score" id="score">— ms</div>
+    <div class="meta" id="verdict" style="margin-top:8px">Waiting for the music.</div>
+    <div class="taps" id="taps"></div>
+  </div>
+  <button class="pad" id="pad" type="button" disabled>Tap on 1</button>
+</div></section>
+
+<section class="band" id="events"><div class="wrap">
+  <h2>Where to dance</h2>
+  <p>Socials, parties, workshops and festivals, collected from the Bachata Serbia community.</p>
+  <div class="cal-wrap">
+    <div class="month">
+      <div class="mhead"><button type="button" id="prev" aria-label="Previous month">‹</button><h3 id="mlabel"></h3><button type="button" id="next" aria-label="Next month">›</button></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div>
+      <div class="filters" id="filters"></div>
+      <div id="list"></div>
+      <p class="sample">Sample events for the preview. The real ones arrive from the group once ingestion is connected.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band community" id="community"><div class="wrap">
+  <div>
+    <h2>Bachata Serbia on Facebook</h2>
+    <p>The group where the scene shares its nights, workshops and festival trips. Post your event there and it finds its way onto this calendar.</p>
+  </div>
+  <div><a class="btn" href="https://www.facebook.com/share/g/1V5zUwfTvk/">Join the group</a></div>
+</div></section>
+
+<section class="band mixes" id="mixes" style="padding-block:36px"><div class="wrap">
+  <div style="display:flex;gap:18px;align-items:center"><div class="vinyl" aria-hidden="true"></div>
+    <div><h3>Where passion meets the playlist</h3><p>Late-night mixes for practice and after-parties. The first set drops soon.</p></div></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>Bachateame · where passion meets the playlist · Belgrade, Novi Sad, Niš</span>
+  <a href="https://www.facebook.com/share/g/1V5zUwfTvk/">Bachata Serbia group</a>
+</div></footer>
+
+<script>
+window.EVENTS = [
+  {date:"2026-12-04",time:"21:00",end:"02:00",title:"Friday Bachata Social",city:"Belgrade",venue:"Dorćol",type:"Social"},
+  {date:"2026-12-06",time:"17:00",end:"19:00",title:"Sensual Footwork Workshop",city:"Belgrade",venue:"Vračar",type:"Workshop"},
+  {date:"2026-12-11",time:"21:30",end:"02:00",title:"Moonlight Bachata Night",city:"Novi Sad",venue:"Stari grad",type:"Social"},
+  {date:"2026-12-13",time:"20:00",end:"01:00",title:"Bachata & Kizomba Mix",city:"Niš",venue:"Centar",type:"Party"},
+  {date:"2026-12-18",time:"21:00",end:"03:00",title:"Christmas Bachata Party",city:"Belgrade",venue:"Savamala",type:"Party"},
+  {date:"2027-01-15",time:"18:00",end:"23:59",title:"Winter Bachata Weekend",city:"Novi Sad",venue:"Centar",type:"Festival"}
+];
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasG = !!window.gsap;
+
+  /* ---------- styles ---------- */
+  const STYLES = {
+    dominican: {name:'Dominican', bpm:132, k:'Where it was born', d:'Fast, playful footwork and syncopation on the spot. Partners stay close and the feet do the talking.'},
+    sensual:   {name:'Sensual', bpm:111, k:'Born in Spain', d:'Slower music, body waves, head rolls and long connected movement. The tap often melts into the body.'},
+    moderna:   {name:'Moderna', bpm:125, k:'What most socials dance', d:'The international social style: turns and patterns from salsa, a little sensual body movement, the basic as home.'}
+  };
+  $('#styles').innerHTML = Object.entries(STYLES).map(([id, s]) =>
+    `<div class="card"><div class="k">${s.k}</div><h3>${s.name}</h3><p>${s.d}</p><button class="btn ghost" type="button" data-style="${id}">Hear it at ${s.bpm} BPM</button></div>`).join('');
+
+  /* ---------- the basic: positions after each count (L, R) ---------- */
+  const POS = [[-3,1],[-3,-1],[-5,-1],[-5,-3],[-5,-1],[-3,-1],[-3,1],[-1,1]];
+  const TAP = [3, 7];
+  const U = 30, CX = 240, FY = 120;
+  const L = $('#L'), R = $('#R');
+  const setFoot = (el, x, lift, instant) => {
+    const tx = CX + x * U, ty = FY - (lift ? 14 : 0), sc = lift ? 0.92 : 1;
+    if (hasG && !instant && !reduce) gsap.to(el, {attr:{transform:`translate(${tx},${ty}) scale(${sc})`}, duration:0.16, ease:'power2.out'});
+    else el.setAttribute('transform', `translate(${tx},${ty}) scale(${sc})`);
+    el.setAttribute('fill', lift ? '#ffb347' : '#ffd9e4');
+  };
+  setFoot(L, -1, false, true); setFoot(R, 1, false, true);
+
+  const countsEl = $('#counts');
+  countsEl.innerHTML = [1,2,3,4,5,6,7,8].map((n, i) => `<b class="${TAP.includes(i) ? 'tap' : ''}">${TAP.includes(i) ? 'tap' : n}</b>`).join('');
+  const chips = [...countsEl.children];
+
+  const showCount = (i) => {
+    chips.forEach((c, j) => c.classList.toggle('on', j === i));
+    const [lx, rx] = POS[i];
+    const leftTaps = false, rightTaps = i === 3, leftTap8 = i === 7;
+    setFoot(L, lx, leftTap8, false);
+    setFoot(R, rx, rightTaps, false);
+    $('#hint').textContent = TAP.includes(i) ? 'Tap: touch the floor, no weight' : (i < 4 ? 'Travel left' : 'Travel right');
+  };
+
+  /* ---------- audio: a bachata groove made in the browser ---------- */
+  let ctx = null, noise = null, playing = false, timer = null, nextT = 0, beat = 0;
+  const queue = [], ones = [];
+  let bpm = 125, style = 'moderna', src = null, mode = 'synth';
+  const TRACKS = {
+    dominican: {file: 'audio/dominican.mp3', beat: 0.45396, loop: 43.5802},
+    moderna:   {file: 'audio/moderna.mp3',   beat: 0.48001, loop: 46.081},
+    sensual:   {file: 'audio/sensual.mp3',   beat: 0.53939, loop: 43.1514}
+  };
+  const bufs = {};
+  const loadTrack = async (id) => {
+    if (bufs[id]) return bufs[id];
+    const r = await fetch(TRACKS[id].file); if (!r.ok) throw new Error('fetch');
+    const ab = await r.arrayBuffer();
+    bufs[id] = await new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no));
+    return bufs[id];
+  };
+  const makeNoise = () => {
+    const b = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  };
+  const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
+  const tone = (t, f0, f1, peak, dec, type) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dec);
+    env(g, t, 0.004, peak, dec); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dec + 0.05);
+  };
+  const guira = (t, peak, dec) => {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise; f.type = 'highpass'; f.frequency.value = 6500;
+    env(g, t, 0.003, peak, dec); s.connect(f).connect(g).connect(ctx.destination); s.start(t); s.stop(t + dec + 0.05);
+  };
+  const BASS = [98, 0, 146.8, 0, 110, 0, 146.8, 0]; // G, D, A, D
+  const schedule = (t, i) => {
+    const sb = 60 / bpm;
+    if (BASS[i]) tone(t, BASS[i], BASS[i] * 0.98, 0.5, sb * 0.9, 'triangle');
+    if (i === 3 || i === 7) { tone(t, 420, 260, 0.45, 0.12); guira(t, 0.12, 0.05); }
+    else if (i % 2) tone(t, 300, 190, 0.3, 0.1);
+    else tone(t + sb / 2, 240, 170, 0.22, 0.1);
+    const dom = style === 'dominican';
+    guira(t, i % 2 ? 0.07 : 0.1, dom ? 0.05 : 0.09);
+    guira(t + sb / 2, 0.05, 0.04);
+    if (dom) guira(t + sb * 0.75, 0.04, 0.03);
+    if (style !== 'sensual' && (i === 1 || i === 5)) tone(t + sb / 2, 660, 640, 0.06, 0.25, 'triangle');
+  };
+  const tick = () => {
+    while (nextT < ctx.currentTime + 0.12) {
+      const i = beat % 8;
+      if (mode === 'synth') schedule(nextT, i);
+      queue.push({t: nextT, i});
+      if (i === 0) { ones.push(nextT); if (ones.length > 40) ones.shift(); }
+      nextT += mode === 'track' ? TRACKS[style].beat : 60 / bpm; beat++;
+    }
+  };
+  const draw = () => {
+    if (!playing) return;
+    while (queue.length && queue[0].t <= ctx.currentTime) showCount(queue.shift().i);
+    requestAnimationFrame(draw);
+  };
+  const start = async () => {
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); noise = makeNoise(); }
+    try { await ctx.resume(); } catch (e) {}
+    mode = 'synth'; ones.length = 0;
+    if (TRACKS[style]) {
+      $('#play').textContent = 'Loading…';
+      try {
+        const buf = await loadTrack(style);
+        src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = 0; src.loopEnd = TRACKS[style].loop;
+        src.connect(ctx.destination); mode = 'track';
+      } catch (e) { src = null; }
+    }
+    playing = true; beat = 0; queue.length = 0; nextT = ctx.currentTime + 0.1;
+    if (src) src.start(nextT);
+    $('#tempo').disabled = mode === 'track';
+    $('#src').textContent = mode === 'track' ? 'Real band recording' : (TRACKS[style] ? 'Synth groove (recording failed to load)' : 'Synth groove · recording coming soon');
+    tick(); timer = setInterval(tick, 25); requestAnimationFrame(draw);
+    $('#play').textContent = '❚❚ Pause'; $('#play').setAttribute('aria-pressed', 'true');
+    $('#pad').disabled = false; $('#verdict').textContent = 'Tap on every 1.';
+  };
+  const stop = () => {
+    playing = false; clearInterval(timer); queue.length = 0;
+    if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; }
+    $('#play').textContent = '▶ Play'; $('#play').setAttribute('aria-pressed', 'false');
+    $('#pad').disabled = true; chips.forEach((c) => c.classList.remove('on'));
+    setFoot(L, -1, false, true); setFoot(R, 1, false, true);
+    $('#hint').textContent = 'Press play. Turn your sound on.';
+  };
+  $('#play').addEventListener('click', () => (playing ? stop() : start()));
+  $('#tempo').addEventListener('input', (e) => { bpm = +e.target.value; $('#bpmv').textContent = bpm; });
+  const setStyle = (id) => { const was = playing; if (was) stop(); style = id; $('#style').value = id; bpm = STYLES[id].bpm; $('#tempo').value = bpm; $('#bpmv').textContent = bpm; if (was) start(); };
+  $('#style').addEventListener('change', (e) => setStyle(e.target.value));
+  document.querySelectorAll('[data-style]').forEach((b) => b.addEventListener('click', () => {
+    setStyle(b.dataset.style); if (!playing) start();
+    $('#top').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  }));
+
+  /* ---------- tap game ---------- */
+  let errs = [];
+  $('#pad').addEventListener('pointerdown', (ev) => {
+    ev.preventDefault();
+    if (!playing || !ones.length) return;
+    const now = ctx.currentTime;
+    const near = ones.reduce((a, b) => (Math.abs(b - now) < Math.abs(a - now) ? b : a));
+    const ms = Math.round((now - near) * 1000);
+    errs.push(ms); if (errs.length > 8) errs.shift();
+    $('#taps').innerHTML = errs.map((e) => `<span>${e > 0 ? '+' : ''}${e} ms</span>`).join('');
+    const avg = Math.round(errs.reduce((s, e) => s + Math.abs(e), 0) / errs.length);
+    $('#score').textContent = `${avg} ms`;
+    $('#verdict').textContent = errs.length < 8 ? `${8 - errs.length} taps to go.`
+      : avg < 60 ? 'You are on the one. See you on the floor.'
+      : avg < 120 ? 'Close. Listen for the low bass note, it lands on 1.'
+      : 'Keep going: count out loud with the feet above.';
+    if (hasG && !reduce) gsap.fromTo('#pad', {scale: 0.96}, {scale: 1, duration: 0.25, ease: 'back.out(3)'});
+  });
+
+  /* ---------- calendar ---------- */
+  const EV = (window.EVENTS || []).slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const today = new Date(); const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const todayIso = iso(today);
+  const firstUp = EV.find((e) => e.date >= todayIso);
+  const vd = firstUp ? new Date(firstUp.date + 'T12:00') : today;
+  let view = new Date(vd.getFullYear(), vd.getMonth(), 1), sel = null, city = 'All';
+  const cities = ['All', ...new Set(EV.map((e) => e.city))];
+  const renderFilters = () => {
+    $('#filters').innerHTML = cities.map((c) => `<button type="button" class="chip ${c === city ? 'on' : ''}" data-city="${esc(c)}">${esc(c)}</button>`).join('');
+  };
+  const visible = () => EV.filter((e) => (city === 'All' || e.city === city) && e.date >= todayIso);
+  const renderGrid = () => {
+    $('#mlabel').textContent = `${MON[view.getMonth()]} ${view.getFullYear()}`;
+    const first = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    const has = new Set(visible().map((e) => e.date));
+    let h = ['Mo','Tu','We','Th','Fr','Sa','Su'].map((d) => `<div class="dow">${d}</div>`).join('');
+    for (let i = 0; i < first; i++) h += '<span></span>';
+    for (let d = 1; d <= days; d++) {
+      const k = iso(new Date(view.getFullYear(), view.getMonth(), d));
+      const cls = ['day', has.has(k) ? 'has' : '', k === todayIso ? 'today' : '', k === sel ? 'sel' : '', k < todayIso ? 'out' : ''].join(' ');
+      h += `<button type="button" class="${cls}" data-d="${k}" aria-label="${d} ${MON[view.getMonth()]}${has.has(k) ? ', has events' : ''}">${d}</button>`;
+    }
+    $('#grid').innerHTML = h;
+  };
+  const gcal = (e) => {
+    const s = e.date.replace(/-/g, '') + 'T' + e.time.replace(':', '') + '00';
+    let endDate = e.date; if (e.end < e.time) { const n = new Date(e.date + 'T12:00'); n.setDate(n.getDate() + 1); endDate = iso(n); }
+    const f = endDate.replace(/-/g, '') + 'T' + e.end.replace(':', '') + '00';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) +
+      '&dates=' + s + '/' + f + '&ctz=Europe/Belgrade&location=' + encodeURIComponent(e.venue + ', ' + e.city);
+  };
+  const renderList = () => {
+    let items = visible(); if (sel) items = items.filter((e) => e.date === sel);
+    const head = sel ? `<p class="meta">Showing ${esc(sel)} · <a href="#events" id="clear">show all</a></p>` : '';
+    $('#list').innerHTML = head + (items.length ? items.slice(0, 8).map((e) => {
+      const d = new Date(e.date + 'T12:00');
+      return `<article class="ev"><div class="date"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3)}</small></div>
+        <div><h3>${esc(e.title)}</h3><div class="meta"><span class="tagc">${esc(e.type)}</span>${esc(e.time)}–${esc(e.end)} · ${esc(e.venue)}, ${esc(e.city)}</div>
+        <div class="acts"><a href="${gcal(e)}">Add to Google Calendar</a>${e.url ? `<a href="${esc(e.url)}">Event page</a>` : ''}</div></div></article>`;
+    }).join('') : '<div class="empty">Nothing on this day yet. Pick a day with a pink dot.</div>');
+    const c = $('#clear'); if (c) c.addEventListener('click', (ev) => { ev.preventDefault(); sel = null; renderAll(); });
+  };
+  const renderAll = () => { renderFilters(); renderGrid(); renderList(); };
+  $('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; sel = sel === b.dataset.d ? null : b.dataset.d; renderGrid(); renderList(); });
+  $('#filters').addEventListener('click', (e) => { const b = e.target.closest('[data-city]'); if (!b) return; city = b.dataset.city; renderAll(); });
+  $('#prev').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderGrid(); });
+  $('#next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderGrid(); });
+  renderAll();
+
+  /* ---------- entrance motion ---------- */
+  if (hasG) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.hero h1, .hero .lede, .hero .ctrl', {autoAlpha: 0, y: 24, duration: 0.8, stagger: 0.12, ease: 'power3.out'});
+      gsap.from('.floor', {autoAlpha: 0, y: 40, rotate: -2, duration: 1, ease: 'power3.out', delay: 0.2});
+      gsap.to('.moon', {y: 10, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut'});
+      gsap.utils.toArray('section.band').forEach((s) => gsap.from(s.querySelectorAll('h2, .card, .ev, .month, .pad, .score'), {
+        autoAlpha: 0, y: 22, duration: 0.6, stagger: 0.07, ease: 'power2.out', scrollTrigger: {trigger: s, start: 'top 80%', once: true}
+      }));
+    });
+  }
+}
+</script>
+</body>
+</html>
