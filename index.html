@@ -74,58 +74,127 @@ input[type=range]{accent-color:var(--pink);width:120px}
 .taps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;min-height:28px}
 .taps span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);font-variant-numeric:tabular-nums}
 
-/* calendar */
-.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:22px}
-.month{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:18px}
+/* events */
+.evtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--soft);font:inherit;font-size:14px;font-weight:600;border-radius:999px;min-height:38px;padding:0 18px;cursor:pointer}
+.seg button.on{background:var(--pink);color:#1d0714}
+.feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--rule);border-radius:22px;overflow:hidden;margin-bottom:22px;cursor:pointer}
+.feature .poster{aspect-ratio:auto;min-height:280px}
+.feature .fb{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.feature h3{font-size:clamp(28px,3.4vw,40px)}
+.soon{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mango)}
+.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mango);box-shadow:0 0 0 0 rgba(255,179,71,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,179,71,0)}100%{box-shadow:0 0 0 0 rgba(255,179,71,0)}}
+.evlayout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,3vw,32px);align-items:start}
+.month{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:16px;position:sticky;top:84px}
 .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.mhead h3{margin:0}
+.mhead h3{margin:0;font-size:22px}
 .mhead button{background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px}
 .mhead button:hover{border-color:var(--mango)}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
 .grid .dow{font-size:12px;color:var(--soft);padding:4px 0}
-.day{aspect-ratio:1;border-radius:10px;border:0;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:15px;position:relative;min-height:36px}
+.day{aspect-ratio:1;border-radius:10px;border:0;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:14px;position:relative;min-height:34px}
 .day:hover{background:var(--bg2)}
 .day.out{color:#6d4558}
 .day.today{box-shadow:inset 0 0 0 1px var(--mango)}
-.day.has::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--pink)}
+.day.has::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--pink)}
 .day.sel{background:var(--pink);color:#1d0714}
 .day.sel::after{background:#1d0714}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;font:inherit;font-size:14px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ev{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.ev:first-child{padding-top:0}
-.date{text-align:center;line-height:1}
-.date b{display:block;font-family:var(--serif);font-weight:400;font-size:36px}
-.date small{color:var(--pink);font-size:13px;font-weight:600}
-.ev h3{font-size:22px;margin-bottom:4px}
-.meta{color:var(--soft);font-size:14px;margin-bottom:8px}
-.ev .acts{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
-.tagc{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg2);border:1px solid var(--rule);margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.evc{background:var(--panel);border:1px solid var(--rule);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,border-color .2s}
+.evc:hover{transform:translateY(-3px);border-color:var(--pink)}
+.poster{position:relative;aspect-ratio:16/9;background:var(--bg2);overflow:hidden}
+.poster svg,.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:12px;top:12px;background:rgba(29,7,20,.78);backdrop-filter:blur(6px);border-radius:12px;padding:6px 10px;text-align:center;line-height:1;border:1px solid rgba(255,255,255,.12)}
+.badge b{display:block;font-family:var(--serif);font-weight:400;font-size:28px}
+.badge small{font-size:11px;font-weight:600;color:var(--pink);letter-spacing:.02em}
+.ptype{position:absolute;right:12px;top:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.evb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.evb h3{font-size:22px;margin:0}
+.meta{color:var(--soft);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.mini{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+.mini:hover{border-color:var(--mango);color:var(--mango)}
+.mini.hot{background:var(--pink);border-color:var(--pink);color:#1d0714}
+.mini.hot:hover{background:var(--mango);border-color:var(--mango);color:#1d0714}
 .empty{color:var(--soft);padding:20px 0}
-.sample{font-size:13px;color:var(--soft);margin-top:12px}
+.sample{font-size:13px;color:var(--soft);margin-top:16px}
+#map{height:min(70vh,560px);border-radius:18px;border:1px solid var(--rule);overflow:hidden;background:var(--panel)}
+#map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
+.pin{width:18px;height:18px;border-radius:50%;background:var(--pink);border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,77,125,.35)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--rule)}
+.leaflet-popup-content{font:14px/1.5 "Inter Tight",system-ui,sans-serif!important}
+.leaflet-container a.leaflet-popup-close-button{color:var(--soft)}
+.mapnote{color:var(--soft);font-size:14px;padding:24px}
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(640px,94vw);max-height:92vh;overflow:auto;box-shadow:0 40px 80px -20px #000}
+dialog::backdrop{background:rgba(10,2,7,.72);backdrop-filter:blur(4px)}
+dialog .poster{aspect-ratio:16/8}
+dialog .ptype{right:66px;top:20px}
+dialog .db{padding:22px 24px 26px}
+dialog h3{font-size:34px;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 16px;font-size:15px}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(29,7,20,.78);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+@media(max-width:900px){.evlayout,.feature{grid-template-columns:minmax(0,1fr)}.month{position:static}.feature .poster{min-height:0;aspect-ratio:16/9}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 
+/* mixes */
 .community{background:linear-gradient(120deg,#3a0f2a,#5a1436)}
 .community .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
 .mixes{border-top:1px solid var(--rule)}
-.mixes .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .mixes p{margin:0;color:var(--soft)}
-.vinyl{width:64px;height:64px;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);position:relative}
+.mixhead{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.vinyl{width:64px;height:64px;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);position:relative;box-shadow:0 10px 30px -10px #000}
 .vinyl::after{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--pink)}
-.mixes .wrap{display:block}
-.mixhead{margin-bottom:22px}
-.mixlist{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
-.mix{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
-.mix button.pp{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
-.mix button.pp:hover,.mix.on button.pp{background:var(--pink);border-color:var(--pink);color:#1d0714}
-.mix .t{font-weight:600}
-.mix .s{font-size:13px;color:var(--soft)}
-.mix .time{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mix .bar3{grid-column:2/4;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;display:none;position:relative}
-.mix.on .bar3{display:block}
-.mix .bar3 i{position:absolute;inset:0 auto 0 0;width:0;background:var(--pink);border-radius:3px}
 .vinyl.spin{animation:spin 1.8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.mixlist{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:mx}
+.mix{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px 12px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--rule);cursor:pointer;transition:border-color .2s,background .2s}
+.mix:hover{border-color:var(--pink)}
+.mix.on{background:linear-gradient(90deg,#4a1532,var(--panel));border-color:var(--pink)}
+.cover{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:18px;color:#1d0714;font-weight:700}
+.mix .t{font-weight:600}
+.mix .s{font-size:13px;color:var(--soft)}
+.mix .dur{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.eq{display:none;gap:3px;align-items:flex-end;height:16px}
+.mix.on .eq{display:inline-flex}
+.mix.on .dur{display:none}
+.eq i{width:3px;background:var(--pink);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
+.eq.paused i{animation-play-state:paused}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.np{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,#14040d 92%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--rule);padding:10px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.np:not(.show){visibility:hidden;transition:transform .35s,visibility 0s .35s}
+.np.show{transform:none}
+.npin{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"cv info ctl" "bar bar bar";gap:6px 14px;align-items:center}
+.np .vinyl{grid-area:cv;width:48px;height:48px}
+.np .vinyl::after{inset:18px}
+.npinfo{grid-area:info;min-width:0}
+.npinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npinfo span{font-size:13px;color:var(--soft)}
+.npctl{grid-area:ctl;display:flex;align-items:center;gap:4px}
+.ic{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ic:hover{color:var(--mango)}
+.ic svg{width:22px;height:22px;fill:currentColor}
+.ic.big{width:52px;height:52px;background:var(--pink);color:#1d0714}
+.ic.big:hover{background:var(--mango);color:#1d0714}
+.ic.sk{position:relative}
+.ic.sk small{position:absolute;font-size:9px;font-weight:700;top:16px}
+.npbar{grid-area:bar;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.npbar input{width:100%;height:24px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.npbar input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--pink) var(--p,0%),#4a1c34 var(--p,0%))}
+.npbar input::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--pink) var(--p,0%),#4a1c34 var(--p,0%))}
+.npbar input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;margin-top:-5.5px;box-shadow:0 0 0 4px rgba(255,77,125,.35)}
+.npbar input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+.npmsg{font-size:13px;color:var(--mango)}
+body.playing{padding-bottom:140px}
+@media(max-width:600px){body.playing{padding-bottom:190px}}
+@media(max-width:600px){.npin{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"cv info" "bar bar" "ctl ctl"}.npctl{justify-content:center}}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
 footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 
@@ -210,17 +279,20 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="events"><div class="wrap">
   <h2>Where to dance in Serbia</h2>
   <p>Socials, parties, workshops and festivals across Serbia, collected from the Bachata Serbia community. Every event listed here takes place in Serbia.</p>
-  <div class="cal-wrap">
+  <div class="evtop">
+    <div class="filters" id="filters"></div>
+    <div class="seg" role="tablist" aria-label="View"><button type="button" class="on" data-view="list" role="tab" aria-selected="true">List</button><button type="button" data-view="map" role="tab" aria-selected="false">Map</button></div>
+  </div>
+  <div id="feature"></div>
+  <div id="listview" class="evlayout">
     <div class="month">
       <div class="mhead"><button type="button" id="prev" aria-label="Previous month">‹</button><h3 id="mlabel"></h3><button type="button" id="next" aria-label="Next month">›</button></div>
       <div class="grid" id="grid"></div>
     </div>
-    <div>
-      <div class="filters" id="filters"></div>
-      <div id="list"></div>
-      <p class="sample">Sample events for the preview. The real ones arrive from the group once ingestion is connected.</p>
-    </div>
+    <div><div id="list"></div></div>
   </div>
+  <div id="mapview" hidden><div id="map"><div class="mapnote">Loading the map…</div></div></div>
+  <p class="sample" id="evnote"></p>
 </div></section>
 
 <section class="band community" id="community"><div class="wrap">
@@ -232,12 +304,9 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 </div></section>
 
 <section class="band mixes" id="mixes"><div class="wrap">
-  <div class="mixhead">
-    <div style="display:flex;gap:18px;align-items:center"><div class="vinyl" id="vinyl" aria-hidden="true"></div>
-      <div><h2 style="margin:0">Where passion meets the playlist</h2><p style="margin:6px 0 0">DJ DaX in the mix: late-night sets for practice and after-parties.</p></div></div>
-  </div>
+  <div class="mixhead"><div class="vinyl" id="vinyl" aria-hidden="true"></div>
+    <div><h2 style="margin:0">Where passion meets the playlist</h2><p style="margin:6px 0 0">DJ DaX in the mix: late-night sets for practice and after-parties.</p></div></div>
   <ol class="mixlist" id="mixlist"></ol>
-  <audio id="mixaudio" preload="none"></audio>
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="wrap">
@@ -245,16 +314,22 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   <a href="https://www.facebook.com/share/g/1V5zUwfTvk/">Bachata Serbia group</a>
 </div></footer>
 
-<script>
-window.EVENTS = [
-  {date:"2026-12-04",time:"21:00",end:"02:00",title:"Friday Bachata Social",city:"Belgrade",venue:"Dorćol",type:"Social"},
-  {date:"2026-12-06",time:"17:00",end:"19:00",title:"Sensual Footwork Workshop",city:"Belgrade",venue:"Vračar",type:"Workshop"},
-  {date:"2026-12-11",time:"21:30",end:"02:00",title:"Moonlight Bachata Night",city:"Novi Sad",venue:"Stari grad",type:"Social"},
-  {date:"2026-12-13",time:"20:00",end:"01:00",title:"Bachata & Kizomba Mix",city:"Niš",venue:"Centar",type:"Party"},
-  {date:"2026-12-18",time:"21:00",end:"03:00",title:"Christmas Bachata Party",city:"Belgrade",venue:"Savamala",type:"Party"},
-  {date:"2027-01-15",time:"18:00",end:"23:59",title:"Winter Bachata Weekend",city:"Novi Sad",venue:"Centar",type:"Festival"}
-];
-</script>
+<div class="np" id="np" aria-label="Now playing">
+  <div class="npin">
+    <div class="vinyl" id="npvinyl" aria-hidden="true"></div>
+    <div class="npinfo"><b id="nptitle">—</b><span id="npsub">DJ DaX</span> <span class="npmsg" id="npmsg"></span></div>
+    <div class="npctl">
+      <button class="ic" type="button" id="npprev" aria-label="Previous mix"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ic sk" type="button" id="npback" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg><small>15</small></button>
+      <button class="ic big" type="button" id="nppp" aria-label="Pause"><svg viewBox="0 0 24 24" id="nppic"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <button class="ic sk" type="button" id="npfwd" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg><small>15</small></button>
+      <button class="ic" type="button" id="npnext" aria-label="Next mix"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="npbar"><span id="npcur">0:00</span><input type="range" id="npseek" min="0" max="1000" value="0" step="1" aria-label="Seek"><span id="npdur">–:––</span></div>
+  </div>
+  <audio id="mixaudio" preload="none"></audio>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -313,9 +388,9 @@ window.EVENTS = [
   let errs = [], hits = [];
   let bpm = 125, style = 'moderna', src = null, mode = 'synth';
   const TRACKS = {
-    dominican: {file: 'audio/dominican.mp3', beat: 0.45396, loop: 43.5802, first: 5},
-    moderna:   {file: 'audio/moderna.mp3',   beat: 0.48001, loop: 46.081, first: 5},
-    sensual:   {file: 'audio/sensual.mp3',   beat: 0.53939, loop: 43.1514, first: 5}
+    dominican: {file: 'audio/dominican.mp3', beat: 0.45396, loop: 43.5802, first: 4, nudge: -0.016},
+    moderna:   {file: 'audio/moderna.mp3',   beat: 0.48001, loop: 46.081, first: 4, nudge: -0.024},
+    sensual:   {file: 'audio/sensual.mp3',   beat: 0.53939, loop: 43.1514, first: 4, nudge: -0.024}
   };
   const bufs = {};
   const lat = () => (ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0);
@@ -382,9 +457,9 @@ window.EVENTS = [
         src.connect(ctx.destination); mode = 'track';
       } catch (e) { src = null; }
     }
-    /* the recordings are cut on a bar line that the ear hears as 5, so start counting there */
+    /* each loop starts on the bar before the phrase: harmonic changes put count 1 on the 6th beat of the file */
     playing = true; beat = mode === 'track' ? TRACKS[style].first - 1 : 0; queue.length = 0; nextT = ctx.currentTime + 0.1;
-    if (src) src.start(nextT);
+    if (src) { src.start(nextT); nextT += TRACKS[style].nudge || 0; }
     $('#tempo').disabled = mode === 'track';
     $('#src').textContent = mode === 'track' ? 'Real band recording' : (TRACKS[style] ? 'Synth groove (recording failed to load)' : 'Synth groove · recording coming soon');
     tick(); timer = setInterval(tick, 25); requestAnimationFrame(draw);
@@ -431,92 +506,215 @@ window.EVENTS = [
   });
 
 
-  /* ---------- DJ DaX mixes, streamed from bachata.rs ---------- */
+  /* ---------- DJ DaX mixes, streamed from bachata.rs ----------
+     To add a mix: append {title, genre, url}. The url is the full address of the mp3. */
   const MIXES = [
-    {t:'December Mix No. 3', s:'Bachata', f:'Dj DaX - December Mix No3.mp3'},
-    {t:'February Bachata Mix 9', s:'Bachata', f:'Dj DaX - February Bachata Mix9.mp3'},
-    {t:'French Connection', s:'Kizomba', f:'Dj DaX - French Connection Kizomba mix.mp3'}
+    {title: 'December Mix No. 3', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20-%20December%20Mix%20No3.mp3'},
+    {title: 'February Bachata Mix 9', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20-%20February%20Bachata%20Mix9.mp3'},
+    {title: 'French Connection', genre: 'Kizomba', url: 'https://bachata.rs/mp3/Dj%20DaX%20-%20French%20Connection%20Kizomba%20mix.mp3'}
   ];
-  const mixUrl = (f) => 'https://bachata.rs/mp3/' + encodeURIComponent(f);
-  const au = $('#mixaudio'), ml = $('#mixlist');
-  const fmt = (x) => (isFinite(x) ? `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}` : '–:––');
-  ml.innerHTML = MIXES.map((m, k) => `<li class="mix" data-k="${k}"><button class="pp" type="button" aria-label="Play ${esc(m.t)}">▶</button>
-    <div><div class="t">${esc(m.t)}</div><div class="s">DJ DaX · ${esc(m.s)}</div></div><span class="time">–:––</span><div class="bar3"><i></i></div></li>`).join('');
-  let cur = -1;
+  const au = $('#mixaudio'), ml = $('#mixlist'), np = $('#np');
+  const fmt = (x) => (isFinite(x) && x >= 0 ? (x >= 3600 ? `${Math.floor(x / 3600)}:${String(Math.floor(x % 3600 / 60)).padStart(2, '0')}` : `${Math.floor(x / 60)}`) + `:${String(Math.floor(x % 60)).padStart(2, '0')}` : '–:––');
+  const HUES = ['#ff4d7d', '#ffb347', '#ff7a59', '#ff9eb5'];
+  ml.innerHTML = MIXES.map((m, k) => `<li class="mix" data-k="${k}" tabindex="0" role="button" aria-label="Play ${esc(m.title)}">
+    <span class="cover" style="background:linear-gradient(135deg,${HUES[k % 4]},#5a1436)">${String(k + 1).padStart(2, '0')}</span>
+    <div><div class="t">${esc(m.title)}</div><div class="s">DJ DaX · ${esc(m.genre)}</div></div>
+    <span><span class="dur">–:––</span><span class="eq"><i></i><i></i><i></i></span></span></li>`).join('');
   const rows = [...ml.children];
-  const paint = () => rows.forEach((r, k) => {
-    const on = k === cur; r.classList.toggle('on', on);
-    r.querySelector('.pp').textContent = on && !au.paused ? '❚❚' : '▶';
-    $('#vinyl').classList.toggle('spin', cur >= 0 && !au.paused && !reduce);
-  });
-  ml.addEventListener('click', (e) => {
-    const row = e.target.closest('.mix'); if (!row) return; const k = +row.dataset.k;
-    if (e.target.closest('.bar3')) { const b = row.querySelector('.bar3').getBoundingClientRect();
-      if (k === cur && isFinite(au.duration)) au.currentTime = au.duration * (e.clientX - b.left) / b.width; return; }
-    if (!e.target.closest('.pp')) return;
-    if (k === cur) { au.paused ? au.play().catch(() => {}) : au.pause(); return; }
-    if (playing) stop();
-    cur = k; au.src = mixUrl(MIXES[k].f); au.play().catch(() => { row.querySelector('.s').textContent = 'Could not load this mix right now.'; });
+  let cur = -1, seeking = false;
+  /* durations, fetched lazily when the list comes into view */
+  const probe = () => MIXES.forEach((m, k) => { const a = new Audio(); a.preload = 'metadata'; a.src = m.url;
+    a.addEventListener('loadedmetadata', () => { rows[k].querySelector('.dur').textContent = fmt(a.duration); a.src = ''; }, {once: true}); });
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { io.disconnect(); probe(); } }, {rootMargin: '300px'}); io.observe(ml); } else probe();
+
+  const PLAY = '<path d="M7 4v16l13-8z"/>', PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+  const paint = () => {
+    const on = cur >= 0, live = on && !au.paused;
+    rows.forEach((r, k) => { r.classList.toggle('on', k === cur); r.querySelector('.eq').classList.toggle('paused', !live); });
+    $('#nppic').innerHTML = live ? PAUSE : PLAY; $('#nppp').setAttribute('aria-label', live ? 'Pause' : 'Play');
+    $('#vinyl').classList.toggle('spin', live && !reduce); $('#npvinyl').classList.toggle('spin', live && !reduce);
+    np.classList.toggle('show', on); document.body.classList.toggle('playing', on);
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = live ? 'playing' : 'paused';
+  };
+  const load = (k, autoplay = true) => {
+    cur = (k + MIXES.length) % MIXES.length; const m = MIXES[cur];
+    au.src = m.url; $('#nptitle').textContent = m.title; $('#npsub').textContent = `DJ DaX · ${m.genre}`; $('#npmsg').textContent = '';
+    $('#npseek').value = 0; $('#npseek').style.setProperty('--p', '0%'); $('#npcur').textContent = '0:00'; $('#npdur').textContent = '–:––';
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: m.title, artist: 'DJ DaX', album: 'Bachateame · ' + m.genre});
+    if (autoplay) au.play().catch(() => { $('#npmsg').textContent = 'Could not load this mix right now.'; });
     paint();
-  });
+  };
+  const toggle = () => { if (cur < 0) return load(0); au.paused ? au.play().catch(() => {}) : au.pause(); };
+  const skip = (d) => { if (isFinite(au.duration)) au.currentTime = Math.max(0, Math.min(au.duration - 0.5, au.currentTime + d)); };
+  ml.addEventListener('click', (e) => { const row = e.target.closest('.mix'); if (!row) return; const k = +row.dataset.k; k === cur ? toggle() : load(k); });
+  ml.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.closest('.mix')?.click(); } });
+  $('#nppp').addEventListener('click', toggle);
+  $('#npprev').addEventListener('click', () => (au.currentTime > 5 ? (au.currentTime = 0) : load(cur - 1)));
+  $('#npnext').addEventListener('click', () => load(cur + 1));
+  $('#npback').addEventListener('click', () => skip(-15));
+  $('#npfwd').addEventListener('click', () => skip(15));
+  const seek = $('#npseek');
+  seek.addEventListener('input', () => { seeking = true; seek.style.setProperty('--p', seek.value / 10 + '%');
+    if (isFinite(au.duration)) $('#npcur').textContent = fmt(au.duration * seek.value / 1000); });
+  seek.addEventListener('change', () => { if (isFinite(au.duration)) au.currentTime = au.duration * seek.value / 1000; seeking = false; });
   au.addEventListener('play', () => { if (playing) stop(); paint(); });
   au.addEventListener('pause', paint);
-  au.addEventListener('ended', () => { const n = cur + 1 < MIXES.length ? cur + 1 : -1; if (n < 0) { cur = -1; paint(); return; } cur = n; au.src = mixUrl(MIXES[n].f); au.play().catch(() => {}); paint(); });
-  au.addEventListener('timeupdate', () => { if (cur < 0) return; const r = rows[cur];
-    r.querySelector('.time').textContent = `${fmt(au.currentTime)} / ${fmt(au.duration)}`;
-    r.querySelector('.bar3 i').style.width = (isFinite(au.duration) ? 100 * au.currentTime / au.duration : 0) + '%'; });
+  au.addEventListener('ended', () => (cur + 1 < MIXES.length ? load(cur + 1) : (cur = -1, paint())));
+  au.addEventListener('error', () => { if (cur >= 0) $('#npmsg').textContent = 'Could not load this mix right now.'; });
+  au.addEventListener('loadedmetadata', () => { $('#npdur').textContent = fmt(au.duration); if (cur >= 0) rows[cur].querySelector('.dur').textContent = fmt(au.duration); });
+  au.addEventListener('timeupdate', () => {
+    if (seeking || !isFinite(au.duration)) return;
+    const p = au.currentTime / au.duration; seek.value = Math.round(p * 1000); seek.style.setProperty('--p', p * 100 + '%');
+    $('#npcur').textContent = fmt(au.currentTime);
+    if ('mediaSession' in navigator && navigator.mediaSession.setPositionState) {
+      try { navigator.mediaSession.setPositionState({duration: au.duration, position: au.currentTime, playbackRate: au.playbackRate}); } catch (e) {}
+    }
+  });
+  if ('mediaSession' in navigator) {
+    const ms = navigator.mediaSession, h = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
+    h('play', () => au.play()); h('pause', () => au.pause());
+    h('previoustrack', () => load(cur - 1)); h('nexttrack', () => load(cur + 1));
+    h('seekbackward', (d) => skip(-(d.seekOffset || 15))); h('seekforward', (d) => skip(d.seekOffset || 15));
+    h('seekto', (d) => { if (isFinite(au.duration)) au.currentTime = d.seekTime; });
+  }
   $('#play').addEventListener('click', () => { if (!au.paused) au.pause(); });
 
-  /* ---------- calendar ---------- */
-  const EV = (window.EVENTS || []).slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  /* ---------- events across Serbia (events.json) ---------- */
   const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const today = new Date(); const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const todayIso = iso(today);
-  const firstUp = EV.find((e) => e.date >= todayIso);
-  const vd = firstUp ? new Date(firstUp.date + 'T12:00') : today;
-  let view = new Date(vd.getFullYear(), vd.getMonth(), 1), sel = null, city = 'All';
-  const cities = ['All', ...new Set(EV.map((e) => e.city))];
-  const renderFilters = () => {
-    $('#filters').innerHTML = cities.map((c) => `<button type="button" class="chip ${c === city ? 'on' : ''}" data-city="${esc(c)}">${esc(c)}</button>`).join('');
+  const DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const today = new Date(), todayIso = iso(today);
+  const day = (e) => new Date(e.date + 'T12:00');
+  const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '');
+  let EV = [], view = new Date(today.getFullYear(), today.getMonth(), 1), sel = null, city = 'All', mode2 = 'list', map = null;
+
+  const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const TYPEC = {Social: '#ff4d7d', Party: '#ff7a59', Workshop: '#ffb347', Festival: '#ff9eb5'};
+  /* poster art for events without a picture: a night sky, a moon and the music as waves */
+  const art = (e) => {
+    const h = hash(e.id || e.title), c = TYPEC[e.type] || '#ff4d7d', mx = 60 + (h % 260), my = 40 + ((h >> 8) % 60), r = 26 + ((h >> 4) % 22), id = 'g' + (h % 99999);
+    const waves = [0, 1, 2, 3].map((i) => { const y = 150 + i * 16, a = 6 + ((h >> (i + 2)) % 10), f = 40 + ((h >> (i * 3)) % 30);
+      let d = `M0 ${y}`; for (let x = 0; x <= 400; x += 10) d += ` L${x} ${(y + a * Math.sin((x + i * 37) / f * Math.PI)).toFixed(1)}`;
+      return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${0.75 - i * 0.15}" stroke-width="${3 - i * 0.5}"/>`; }).join('');
+    const stars = Array.from({length: 14}, (_, i) => { const s = hash(id + i); return `<circle cx="${s % 400}" cy="${(s >> 9) % 110}" r="${(s % 3) * 0.5 + 0.6}" fill="#fff" opacity=".6"/>`; }).join('');
+    return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+      <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f2a"/><stop offset="1" stop-color="#14040d"/></linearGradient>
+      <radialGradient id="${id}m"><stop offset="0" stop-color="#fff6e0"/><stop offset=".6" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
+      <rect width="400" height="225" fill="url(#${id}b)"/>${stars}<circle cx="${mx + 30}" cy="${my}" r="${r * 2.4}" fill="url(#${id}m)" opacity=".35"/>
+      <circle cx="${mx + 30}" cy="${my}" r="${r}" fill="url(#${id}m)"/>${waves}</svg>`;
+  };
+  const poster = (e) => { const img = safeUrl(e.image); const d = day(e);
+    return `<div class="poster">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : art(e)}
+      <div class="badge"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3).toUpperCase()}</small></div><span class="ptype">${esc(e.type)}</span></div>`; };
+  const when = (e) => { const n = Math.round((day(e) - new Date(todayIso + 'T12:00')) / 864e5);
+    return n === 0 ? 'Tonight' : n === 1 ? 'Tomorrow' : n < 7 ? `This ${DOW[day(e).getDay()]}` : `In ${n} days`; };
+  const where = (e) => [e.venue, e.city].filter(Boolean).map(esc).join(', ');
+  const dirs = (e) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(isFinite(e.lat) && isFinite(e.lng) ? `${e.lat},${e.lng}` : [e.venue, e.address, e.city, 'Serbia'].filter(Boolean).join(', '));
+  const gcal = (e) => {
+    const s = e.date.replace(/-/g, '') + 'T' + e.time.replace(':', '') + '00';
+    let endDate = e.date; if (e.end && e.end < e.time) { const n = day(e); n.setDate(n.getDate() + 1); endDate = iso(n); }
+    const f = endDate.replace(/-/g, '') + 'T' + (e.end || e.time).replace(':', '') + '00';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) + '&dates=' + s + '/' + f +
+      '&ctz=Europe/Belgrade&location=' + encodeURIComponent([e.venue, e.address, e.city].filter(Boolean).join(', ')) + (safeUrl(e.url) ? '&details=' + encodeURIComponent(e.url) : '');
   };
   const visible = () => EV.filter((e) => (city === 'All' || e.city === city) && e.date >= todayIso);
+
+  const renderFilters = () => { const cities = ['All', ...new Set(EV.map((e) => e.city).filter(Boolean))];
+    $('#filters').innerHTML = cities.map((c) => `<button type="button" class="chip ${c === city ? 'on' : ''}" data-city="${esc(c)}">${c === 'All' ? 'All of Serbia' : esc(c)}</button>`).join(''); };
+  const renderFeature = () => { const e = visible()[0];
+    $('#feature').innerHTML = e ? `<article class="feature" data-id="${esc(e.id)}">${poster(e)}<div class="fb"><span class="soon">Next up · ${when(e)}</span>
+      <h3>${esc(e.title)}</h3><div class="meta">${DOW[day(e).getDay()]} ${day(e).getDate()} ${MON[day(e).getMonth()]} · ${esc(e.time)}${e.end ? '–' + esc(e.end) : ''}</div><div class="meta">${where(e)}</div>
+      <div class="acts"><button class="mini hot" type="button" data-open="${esc(e.id)}">Details</button><a class="mini" href="${dirs(e)}">Directions</a></div></div></article>` : ''; };
   const renderGrid = () => {
     $('#mlabel').textContent = `${MON[view.getMonth()]} ${view.getFullYear()}`;
     const first = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
     const has = new Set(visible().map((e) => e.date));
     let h = ['Mo','Tu','We','Th','Fr','Sa','Su'].map((d) => `<div class="dow">${d}</div>`).join('');
     for (let i = 0; i < first; i++) h += '<span></span>';
-    for (let d = 1; d <= days; d++) {
-      const k = iso(new Date(view.getFullYear(), view.getMonth(), d));
-      const cls = ['day', has.has(k) ? 'has' : '', k === todayIso ? 'today' : '', k === sel ? 'sel' : '', k < todayIso ? 'out' : ''].join(' ');
-      h += `<button type="button" class="${cls}" data-d="${k}" aria-label="${d} ${MON[view.getMonth()]}${has.has(k) ? ', has events' : ''}">${d}</button>`;
-    }
+    for (let d = 1; d <= days; d++) { const k = iso(new Date(view.getFullYear(), view.getMonth(), d));
+      h += `<button type="button" class="day ${has.has(k) ? 'has' : ''} ${k === todayIso ? 'today' : ''} ${k === sel ? 'sel' : ''} ${k < todayIso ? 'out' : ''}" data-d="${k}" aria-label="${d} ${MON[view.getMonth()]}${has.has(k) ? ', has events' : ''}">${d}</button>`; }
     $('#grid').innerHTML = h;
   };
-  const gcal = (e) => {
-    const s = e.date.replace(/-/g, '') + 'T' + e.time.replace(':', '') + '00';
-    let endDate = e.date; if (e.end < e.time) { const n = new Date(e.date + 'T12:00'); n.setDate(n.getDate() + 1); endDate = iso(n); }
-    const f = endDate.replace(/-/g, '') + 'T' + e.end.replace(':', '') + '00';
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) +
-      '&dates=' + s + '/' + f + '&ctz=Europe/Belgrade&location=' + encodeURIComponent(e.venue + ', ' + e.city);
-  };
   const renderList = () => {
-    let items = visible(); if (sel) items = items.filter((e) => e.date === sel);
-    const head = sel ? `<p class="meta">Showing ${esc(sel)} · <a href="#events" id="clear">show all</a></p>` : '';
-    $('#list').innerHTML = head + (items.length ? items.slice(0, 8).map((e) => {
-      const d = new Date(e.date + 'T12:00');
-      return `<article class="ev"><div class="date"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3)}</small></div>
-        <div><h3>${esc(e.title)}</h3><div class="meta"><span class="tagc">${esc(e.type)}</span>${esc(e.time)}–${esc(e.end)} · ${esc(e.venue)}, ${esc(e.city)}</div>
-        <div class="acts"><a href="${gcal(e)}">Add to Google Calendar</a>${e.url ? `<a href="${esc(e.url)}">Event page</a>` : ''}</div></div></article>`;
-    }).join('') : '<div class="empty">Nothing on this day yet. Pick a day with a pink dot.</div>');
+    let items = visible(); if (!sel) items = items.slice(1); else items = items.filter((e) => e.date === sel);
+    const head = sel ? `<p class="meta" style="margin-bottom:12px">${DOW[new Date(sel + 'T12:00').getDay()]} ${+sel.slice(8)} ${MON[+sel.slice(5, 7) - 1]} · <a href="#events" id="clear">show all</a></p>` : '';
+    $('#list').innerHTML = head + (items.length ? `<div class="cards">${items.slice(0, 12).map((e) => `<article class="evc" data-id="${esc(e.id)}">${poster(e)}
+      <div class="evb"><h3>${esc(e.title)}</h3><div class="meta">${DOW[day(e).getDay()].slice(0, 3)} · ${esc(e.time)}${e.end ? '–' + esc(e.end) : ''}</div><div class="meta">${where(e)}</div>
+      <div class="acts"><button class="mini" type="button" data-open="${esc(e.id)}">Details</button><a class="mini" href="${dirs(e)}">Directions</a></div></div></article>`).join('')}</div>`
+      : `<div class="empty">${sel ? 'Nothing on this day yet. Pick a day with a pink dot.' : 'More events coming soon.'}</div>`);
     const c = $('#clear'); if (c) c.addEventListener('click', (ev) => { ev.preventDefault(); sel = null; renderAll(); });
   };
-  const renderAll = () => { renderFilters(); renderGrid(); renderList(); };
+  const renderAll = () => { renderFilters(); renderFeature(); renderGrid(); renderList(); if (map) drawPins(); };
+
+  /* details sheet */
+  const dlg = document.createElement('dialog'); dlg.id = 'evd'; document.body.appendChild(dlg);
+  const openEvent = (id) => { const e = EV.find((x) => String(x.id) === String(id)); if (!e) return; const d = day(e);
+    dlg.innerHTML = `<button class="x" type="button" aria-label="Close" data-close>×</button>${poster(e)}<div class="db">
+      <span class="soon">${when(e)}</span><h3>${esc(e.title)}</h3>${e.about ? `<p>${esc(e.about)}</p>` : ''}
+      <dl class="facts"><dt>When</dt><dd>${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} · ${esc(e.time)}${e.end ? '–' + esc(e.end) : ''}</dd>
+      <dt>Where</dt><dd>${where(e)}${e.address && e.address !== [e.venue, e.city].filter(Boolean).join(', ') ? `<br><span class="meta">${esc(e.address)}</span>` : ''}</dd>
+      ${e.organizer ? `<dt>Hosted by</dt><dd>${esc(e.organizer)}</dd>` : ''}${e.price ? `<dt>Entry</dt><dd>${esc(e.price)}</dd>` : ''}</dl>
+      <div class="acts"><a class="mini hot" href="${dirs(e)}">Directions</a><a class="mini" href="${gcal(e)}">Add to calendar</a>
+      ${safeUrl(e.url) ? `<a class="mini" href="${esc(e.url)}">Event page</a>` : ''}<button class="mini" type="button" data-share="${esc(e.id)}">Share</button>
+      ${isFinite(e.lat) ? `<button class="mini" type="button" data-onmap="${esc(e.id)}">Show on map</button>` : ''}</div></div>`;
+    try { dlg.showModal(); } catch (err) { dlg.setAttribute('open', ''); }
+    try { history.replaceState(null, '', '#ev-' + e.id); } catch (err) {}
+  };
+  const closeDlg = () => { dlg.close ? dlg.close() : dlg.removeAttribute('open'); try { history.replaceState(null, '', '#events'); } catch (err) {} };
+  dlg.addEventListener('click', async (ev) => {
+    if (ev.target === dlg || ev.target.closest('[data-close]')) return closeDlg();
+    const sh = ev.target.closest('[data-share]');
+    if (sh) { const e = EV.find((x) => String(x.id) === sh.dataset.share), link = location.href.split('#')[0] + '#ev-' + e.id;
+      try { if (navigator.share) await navigator.share({title: e.title, text: `${e.title} · ${where(e)}`, url: link}); else { await navigator.clipboard.writeText(link); sh.textContent = 'Link copied'; } }
+      catch (err) { sh.textContent = 'Copy failed'; } }
+    const om = ev.target.closest('[data-onmap]'); if (om) { closeDlg(); setView('map', om.dataset.onmap); }
+  });
+
+  /* map view: Leaflet and OpenStreetMap, loaded only when asked for */
+  const loadLeaflet = () => new Promise((ok, no) => {
+    if (window.L) return ok();
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+  let pins = null;
+  const drawPins = () => { if (!map) return; pins.clearLayers(); const pts = [];
+    visible().filter((e) => isFinite(e.lat) && isFinite(e.lng)).forEach((e) => { const d = day(e);
+      const m = L.marker([e.lat, e.lng], {icon: L.divIcon({className: '', html: '<div class="pin"></div>', iconSize: [18, 18]})});
+      m.bindPopup(`<b>${esc(e.title)}</b><br>${d.getDate()} ${MON[d.getMonth()].slice(0, 3)} · ${esc(e.time)}<br>${where(e)}<br><a href="#" data-open="${esc(e.id)}">Details</a> · <a href="${dirs(e)}">Directions</a>`);
+      m.eid = e.id; pins.addLayer(m); pts.push([e.lat, e.lng]); });
+    if (pts.length) map.fitBounds(pts, {padding: [40, 40], maxZoom: 13});
+  };
+  const setView = async (v, focus) => {
+    mode2 = v; document.querySelectorAll('[data-view]').forEach((b) => { const on = b.dataset.view === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    $('#listview').hidden = v !== 'list'; $('#mapview').hidden = v !== 'map'; $('#feature').hidden = v !== 'list';
+    if (v !== 'map') return;
+    try {
+      await loadLeaflet();
+      if (!map) { $('#map').innerHTML = ''; map = L.map('map', {scrollWheelZoom: false}).setView([44.2, 20.9], 7);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+        pins = L.layerGroup().addTo(map); }
+      drawPins(); setTimeout(() => map.invalidateSize(), 50);
+      if (focus) pins.eachLayer((m) => { if (String(m.eid) === String(focus)) { map.setView(m.getLatLng(), 15); m.openPopup(); } });
+    } catch (err) { $('#map').innerHTML = '<div class="mapnote">The map could not load here. Use Directions on each event instead.</div>'; }
+  };
+
+  document.addEventListener('click', (ev) => { const o = ev.target.closest('[data-open]'); if (o) { ev.preventDefault(); openEvent(o.dataset.open); return; }
+    const card = ev.target.closest('.evc, .feature'); if (card && !ev.target.closest('a, button')) openEvent(card.dataset.id); });
   $('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; sel = sel === b.dataset.d ? null : b.dataset.d; renderGrid(); renderList(); });
-  $('#filters').addEventListener('click', (e) => { const b = e.target.closest('[data-city]'); if (!b) return; city = b.dataset.city; renderAll(); });
+  $('#filters').addEventListener('click', (e) => { const b = e.target.closest('[data-city]'); if (!b) return; city = b.dataset.city; sel = null; renderAll(); });
+  document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
   $('#prev').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderGrid(); });
   $('#next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderGrid(); });
-  renderAll();
+
+  fetch('events.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : Promise.reject())).then((data) => {
+    EV = (data.events || []).filter((e) => e && e.date && e.title).map((e, i) => ({...e, id: e.id || 'e' + i}))
+      .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+    const up = visible()[0]; if (up) view = new Date(day(up).getFullYear(), day(up).getMonth(), 1);
+    $('#evnote').textContent = data.sample ? 'Sample events for the preview. The real ones arrive from the Bachata Serbia group once ingestion is connected.'
+      : (data.updated ? `Updated ${data.updated} from the Bachata Serbia group.` : '');
+    renderAll();
+    const m = location.hash.match(/^#ev-(.+)$/); if (m) openEvent(decodeURIComponent(m[1]));
+  }).catch(() => { $('#list').innerHTML = '<div class="empty">Events could not load right now.</div>'; renderGrid(); });
 
   /* ---------- entrance motion ---------- */
   if (hasG) {
@@ -525,7 +723,7 @@ window.EVENTS = [
       gsap.from('.hero h1, .hero .lede, .hero .ctrl', {autoAlpha: 0, y: 24, duration: 0.8, stagger: 0.12, ease: 'power3.out'});
       gsap.from('.floor', {autoAlpha: 0, y: 40, rotate: -2, duration: 1, ease: 'power3.out', delay: 0.2});
       gsap.to('.moon', {y: 10, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut'});
-      gsap.utils.toArray('section.band').forEach((s) => gsap.from(s.querySelectorAll('h2, .card, .ev, .month, .pad, .score'), {
+      gsap.utils.toArray('section.band').forEach((s) => gsap.from(s.querySelectorAll('h2, .card, .month, .pad, .score, .mix'), {
         autoAlpha: 0, y: 22, duration: 0.6, stagger: 0.07, ease: 'power2.out', scrollTrigger: {trigger: s, start: 'top 80%', once: true}
       }));
     });

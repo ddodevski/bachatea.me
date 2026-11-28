@@ -2,10 +2,33 @@
 
 Bachateame: where passion meets the playlist.
 
-A static site, with no build step:
+A static site, with no build step. Copy the folder to any static host, or serve it with GitHub Pages from `main` / root.
 
-- `index.html` has the page, the interactive basic step, the tap-on-1 game and the events calendar.
-- `audio/` holds the three style loops (Dominican, Moderna, Sensual). Each one is cut to start on count 1, and the beat period is set in `TRACKS` in `index.html`.
-- Events live in `window.EVENTS` in `index.html` for now. They will move to `events.json`, filled from the Bachata Serbia Facebook group.
+## What is where
 
-To deploy, copy the folder as it is to any static host, or serve it with GitHub Pages from `main` / root.
+- `index.html` has the page: the interactive basic step, the tap-on-1 game, the events and the mix player.
+- `audio/` holds the three style loops (Dominican, Moderna, Sensual), all cut on a bar line. In `TRACKS` in `index.html`, `beat` is the beat period in seconds, `first` is the count the loop starts on, and `nudge` is a fine offset in seconds.
+- `events.json` holds the events. Every event is in Serbia.
+
+## Adding a mix
+
+Append an entry to `MIXES` in `index.html`:
+
+```js
+{title: 'March Mix', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20-%20March%20Mix.mp3'}
+```
+
+## Event fields (events.json)
+
+| field | required | notes |
+|---|---|---|
+| `id` | yes | unique and stable; used in share links (`#ev-<id>`) |
+| `title`, `type` | yes | `type` is one of Social, Party, Workshop or Festival |
+| `date`, `time`, `end` | `date` and `time` | `YYYY-MM-DD` and `HH:MM`; an `end` earlier than `time` means after midnight |
+| `city`, `venue`, `address` | city | |
+| `lat`, `lng` | no | puts a pin on the map and gives exact directions |
+| `image` | no | poster URL; without one, poster art is generated |
+| `url` | no | Facebook event or post link |
+| `organizer`, `price`, `about` | no | shown in the details sheet |
+
+Set `"sample": false` and `"updated": "YYYY-MM-DD"` once real data flows in.

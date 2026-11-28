@@ -1,0 +1,30 @@
+{
+  "updated": "2026-11-28",
+  "sample": true,
+  "events": [
+    {"id": "fri-social-dec04", "title": "Friday Bachata Social", "type": "Social", "date": "2026-12-04", "time": "21:00", "end": "02:00",
+     "city": "Belgrade", "venue": "Dorćol", "address": "Dorćol, Belgrade", "lat": 44.8215, "lng": 20.4632,
+     "organizer": "Sample organizer", "price": "Sample price", "about": "Sample event for the preview: an open social with moderna and sensual sets until late.",
+     "image": null, "url": null},
+    {"id": "footwork-dec06", "title": "Sensual Footwork Workshop", "type": "Workshop", "date": "2026-12-06", "time": "17:00", "end": "19:00",
+     "city": "Belgrade", "venue": "Vračar", "address": "Vračar, Belgrade", "lat": 44.7985, "lng": 20.4762,
+     "organizer": "Sample organizer", "price": "Sample price", "about": "Sample event for the preview: two hours on footwork and the body wave, all levels.",
+     "image": null, "url": null},
+    {"id": "moonlight-ns-dec11", "title": "Moonlight Bachata Night", "type": "Social", "date": "2026-12-11", "time": "21:30", "end": "02:00",
+     "city": "Novi Sad", "venue": "Stari grad", "address": "Stari grad, Novi Sad", "lat": 45.2551, "lng": 19.8452,
+     "organizer": "Sample organizer", "price": "Sample price", "about": "Sample event for the preview.",
+     "image": null, "url": null},
+    {"id": "bk-mix-nis-dec13", "title": "Bachata & Kizomba Mix", "type": "Party", "date": "2026-12-13", "time": "20:00", "end": "01:00",
+     "city": "Niš", "venue": "Centar", "address": "Centar, Niš", "lat": 43.3211, "lng": 21.8958,
+     "organizer": "Sample organizer", "price": "Sample price", "about": "Sample event for the preview.",
+     "image": null, "url": null},
+    {"id": "xmas-party-dec18", "title": "Christmas Bachata Party", "type": "Party", "date": "2026-12-18", "time": "21:00", "end": "03:00",
+     "city": "Belgrade", "venue": "Savamala", "address": "Savamala, Belgrade", "lat": 44.8117, "lng": 20.4519,
+     "organizer": "Sample organizer", "price": "Sample price", "about": "Sample event for the preview.",
+     "image": null, "url": null},
+    {"id": "winter-weekend-jan15", "title": "Winter Bachata Weekend", "type": "Festival", "date": "2027-01-15", "time": "18:00", "end": "23:59",
+     "city": "Novi Sad", "venue": "Centar", "address": "Centar, Novi Sad", "lat": 45.2540, "lng": 19.8425,
+     "organizer": "Sample organizer", "price": "Sample price", "about": "Sample event for the preview: a weekend of workshops by day and socials by night.",
+     "image": null, "url": null}
+  ]
+}
