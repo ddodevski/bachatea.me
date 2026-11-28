@@ -299,6 +299,7 @@ window.EVENTS = [
     sensual:   {file: 'audio/sensual.mp3',   beat: 0.53939, loop: 43.1514}
   };
   const bufs = {};
+  const lat = () => (ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0);
   const loadTrack = async (id) => {
     if (bufs[id]) return bufs[id];
     const r = await fetch(TRACKS[id].file); if (!r.ok) throw new Error('fetch');
@@ -346,7 +347,7 @@ window.EVENTS = [
   };
   const draw = () => {
     if (!playing) return;
-    while (queue.length && queue[0].t <= ctx.currentTime) showCount(queue.shift().i);
+    while (queue.length && queue[0].t + lat() <= ctx.currentTime) showCount(queue.shift().i);
     requestAnimationFrame(draw);
   };
   const start = async () => {
@@ -361,7 +362,8 @@ window.EVENTS = [
         src.connect(ctx.destination); mode = 'track';
       } catch (e) { src = null; }
     }
-    playing = true; beat = 0; queue.length = 0; nextT = ctx.currentTime + 0.1;
+    /* the recordings are cut on a bar line that the ear hears as 5, so start counting there */
+    playing = true; beat = mode === 'track' ? 4 : 0; queue.length = 0; nextT = ctx.currentTime + 0.1;
     if (src) src.start(nextT);
     $('#tempo').disabled = mode === 'track';
     $('#src').textContent = mode === 'track' ? 'Real band recording' : (TRACKS[style] ? 'Synth groove (recording failed to load)' : 'Synth groove · recording coming soon');
@@ -392,7 +394,7 @@ window.EVENTS = [
   $('#pad').addEventListener('pointerdown', (ev) => {
     ev.preventDefault();
     if (!playing || !ones.length) return;
-    const now = ctx.currentTime;
+    const now = ctx.currentTime - lat();
     const near = ones.reduce((a, b) => (Math.abs(b - now) < Math.abs(a - now) ? b : a));
     const ms = Math.round((now - near) * 1000);
     errs.push(ms); if (errs.length > 8) errs.shift();
