@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bachateame</title>
-<meta name="description" content="Learn to feel the bachata count, and find where to dance in Serbia tonight.">
+<meta name="description" content="Bachata, sensual, salsa and kizomba events across Serbia and the region, DJ DaX mixes, and the bachata count.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -195,6 +195,32 @@ dialog h3{font-size:34px;margin-bottom:8px}
 body.playing{padding-bottom:140px}
 @media(max-width:600px){body.playing{padding-bottom:190px}}
 @media(max-width:600px){.npin{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"cv info" "bar bar" "ctl ctl"}.npctl{justify-content:center}}
+/* layout after the focus moved to events */
+#feature{position:relative;z-index:1}
+.hero .feature{grid-template-columns:minmax(0,1fr);margin:0;box-shadow:0 30px 60px -30px #000}
+.hero .feature .poster{min-height:0;aspect-ratio:16/9}
+.fwrap{display:flex;flex-direction:column;gap:8px}
+.chip.st{border-style:dashed}
+.chip.st.on{border-style:solid;background:var(--pink);border-color:var(--pink);color:#1d0714}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tg{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--soft)}
+.past{background:#170510;border-top:1px solid var(--rule)}
+.past h3{font-size:28px}
+.past .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.past .evc{opacity:.8}
+.past .evc:hover{opacity:1}
+.past .evc{flex-direction:row;align-items:stretch}
+.past .poster{aspect-ratio:auto;width:112px;flex:none;filter:saturate(.45)}
+.past .badge{left:8px;top:8px;padding:4px 7px}.past .badge b{font-size:20px}.past .ptype{display:none}
+.past .evb{padding:12px 14px}
+.past .evb h3{font-size:18px}
+.past .acts{display:none}
+.more{margin-top:14px}
+.learn .lgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.learn h2 em{font-style:italic;color:var(--pink)}
+.live{color:#7dffb0}.live::before{background:#7dffb0}
+@media(max-width:900px){.learn .lgrid{grid-template-columns:minmax(0,1fr)}.past .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.past .cards{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
 footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 
@@ -215,22 +241,70 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 
 <nav><div class="wrap">
   <a class="brand" href="#top">bachatea<span>.me</span></a>
-  <a class="hide" href="#learn">Learn the count</a>
   <a href="#events">Events</a>
-  <a class="hide" href="#community">Community</a>
+  <a href="#mixes">Mixes</a>
+  <a class="hide" href="#learn">Learn the count</a>
 </div></nav>
 
 <header class="band hero" id="top">
   <div class="moon" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <h1>One, two, three, <em>tap.</em></h1>
-      <p class="lede">Bachata starts with the count. Press play, watch the feet and hear where the tap falls. Then find where Serbia dances this week.</p>
+      <h1>Where Serbia <em>dances.</em></h1>
+      <p class="lede">Bachata, sensual, salsa and kizomba nights across Serbia and the region: socials, parties, workshops and festivals, gathered from the Bachata Serbia community.</p>
       <div class="ctrl" style="margin-top:26px">
-        <a class="btn ghost" href="#events">What's on this week in Serbia</a>
+        <a class="btn" href="#events">See what's on</a>
+        <a class="btn ghost" href="https://www.facebook.com/share/g/1V5zUwfTvk/">Join the group</a>
       </div>
     </div>
+    <div id="feature"></div>
+  </div>
+</header>
 
+<section class="band" id="events"><div class="wrap">
+  <h2>Coming up</h2>
+  <p>Everything in Serbia, plus the festivals nearby that the scene travels to.</p>
+  <div class="evtop">
+    <div class="fwrap"><div class="filters" id="filters"></div><div class="filters" id="sfilters"></div></div>
+    <div class="seg" role="tablist" aria-label="View"><button type="button" class="on" data-view="list" role="tab" aria-selected="true">List</button><button type="button" data-view="map" role="tab" aria-selected="false">Map</button></div>
+  </div>
+  <div id="listview" class="evlayout">
+    <div class="month">
+      <div class="mhead"><button type="button" id="prev" aria-label="Previous month">‹</button><h3 id="mlabel"></h3><button type="button" id="next" aria-label="Next month">›</button></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div><div id="list"></div></div>
+  </div>
+  <div id="mapview" hidden><div id="map"><div class="mapnote">Loading the map…</div></div></div>
+  <p class="sample" id="evnote"></p>
+</div></section>
+
+<section class="band past" id="past"><div class="wrap">
+  <h3>The past month</h3>
+  <p class="meta">What the scene danced over the last 30 days.</p>
+  <div id="pastlist"></div>
+</div></section>
+
+<section class="band community" id="community"><div class="wrap">
+  <div>
+    <h2>Bachata Serbia on Facebook</h2>
+    <p>The group where the scene shares its nights, workshops and festival trips. Post your event there and it finds its way onto this calendar.</p>
+  </div>
+  <div><a class="btn" href="https://www.facebook.com/share/g/1V5zUwfTvk/">Join the group</a></div>
+</div></section>
+
+<section class="band mixes" id="mixes"><div class="wrap">
+  <div class="mixhead"><div class="vinyl" id="vinyl" aria-hidden="true"></div>
+    <div><h2 style="margin:0">Where passion meets the playlist</h2><p style="margin:6px 0 0">DJ DaX in the mix: late-night sets for practice and after-parties.</p></div></div>
+  <ol class="mixlist" id="mixlist"></ol>
+</div></section>
+
+<section class="band learn" id="learn"><div class="wrap">
+  <div class="lgrid">
+    <div>
+      <h2>One, two, three, <em>tap.</em></h2>
+      <p>Bachata starts with the count. Press play, watch the feet and hear where the tap falls. Every style lives on the same eight counts; what changes is what the body does in between.</p>
+    </div>
     <div class="floor" aria-label="Interactive basic step">
       <div class="stage">
         <span class="hint" id="hint">Press play. Turn your sound on.</span>
@@ -257,11 +331,6 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       </div>
     </div>
   </div>
-</header>
-
-<section class="band" id="learn"><div class="wrap">
-  <h2>Three styles, one count</h2>
-  <p>Every bachata style lives on the same eight counts: three steps and a tap, then the same to the other side. What changes is what the body does in between.</p>
   <div class="styles" id="styles"></div>
 </div></section>
 
@@ -276,41 +345,8 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   <button class="pad" id="pad" type="button" disabled>Tap on 1</button>
 </div></section>
 
-<section class="band" id="events"><div class="wrap">
-  <h2>Where to dance in Serbia</h2>
-  <p>Socials, parties, workshops and festivals across Serbia, collected from the Bachata Serbia community. Every event listed here takes place in Serbia.</p>
-  <div class="evtop">
-    <div class="filters" id="filters"></div>
-    <div class="seg" role="tablist" aria-label="View"><button type="button" class="on" data-view="list" role="tab" aria-selected="true">List</button><button type="button" data-view="map" role="tab" aria-selected="false">Map</button></div>
-  </div>
-  <div id="feature"></div>
-  <div id="listview" class="evlayout">
-    <div class="month">
-      <div class="mhead"><button type="button" id="prev" aria-label="Previous month">‹</button><h3 id="mlabel"></h3><button type="button" id="next" aria-label="Next month">›</button></div>
-      <div class="grid" id="grid"></div>
-    </div>
-    <div><div id="list"></div></div>
-  </div>
-  <div id="mapview" hidden><div id="map"><div class="mapnote">Loading the map…</div></div></div>
-  <p class="sample" id="evnote"></p>
-</div></section>
-
-<section class="band community" id="community"><div class="wrap">
-  <div>
-    <h2>Bachata Serbia on Facebook</h2>
-    <p>The group where the scene shares its nights, workshops and festival trips. Post your event there and it finds its way onto this calendar.</p>
-  </div>
-  <div><a class="btn" href="https://www.facebook.com/share/g/1V5zUwfTvk/">Join the group</a></div>
-</div></section>
-
-<section class="band mixes" id="mixes"><div class="wrap">
-  <div class="mixhead"><div class="vinyl" id="vinyl" aria-hidden="true"></div>
-    <div><h2 style="margin:0">Where passion meets the playlist</h2><p style="margin:6px 0 0">DJ DaX in the mix: late-night sets for practice and after-parties.</p></div></div>
-  <ol class="mixlist" id="mixlist"></ol>
-</div></section>
-
 <footer class="band" style="padding-block:28px"><div class="wrap">
-  <span>Bachateame · where passion meets the playlist · Belgrade, Novi Sad, Niš</span>
+  <span>Bachateame · events from the Bachata Serbia group · mixes by DJ DaX</span>
   <a href="https://www.facebook.com/share/g/1V5zUwfTvk/">Bachata Serbia group</a>
 </div></footer>
 
@@ -512,7 +548,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     {title: 'March 2020 Bachata Mix 1', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20-%20March20%20Bachata%20Mix1.mp3'},
     {title: 'February 2020 Bachata Mix 9', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20-%20February20%20Bachata%20Mix9.mp3'},
     {title: 'February 2020 Bachata Mix 4', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20February20%20Bachata%20-%20Mix4.mp3'},
-    {title: 'December Mix No. 3', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20-%20December%20Mix%20No3.mp3'},
+    {title: 'December Mix No. 3', genre: 'Kizomba', url: 'https://bachata.rs/mp3/Dj%20DaX%20-%20December%20Mix%20No3.mp3'},
     {title: 'December 2019 Bachata Mix 4', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20December%2019%20Bachata%20-%20Mix4.mp3'},
     {title: 'December 2019 Bachata Mix 3', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20December%2019%20Bachata%20-%20Mix3.mp3'},
     {title: 'December 2019 Bachata Mix 1', genre: 'Bachata', url: 'https://bachata.rs/mp3/Dj%20DaX%20December%2019%20Bachata%20-%20Mix1.mp3'},
@@ -584,17 +620,29 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   }
   $('#play').addEventListener('click', () => { if (!au.paused) au.pause(); });
 
-  /* ---------- events across Serbia (events.json) ---------- */
+  /* ---------- events across Serbia and the region (events.json) ---------- */
   const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const today = new Date(), todayIso = iso(today);
+  const monthAgo = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 30));
   const day = (e) => new Date(e.date + 'T12:00');
+  const lastDay = (e) => e.end_date || e.date;
+  const dd = (s) => new Date(s + 'T12:00');
   const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '');
-  let EV = [], view = new Date(today.getFullYear(), today.getMonth(), 1), sel = null, city = 'All', mode2 = 'list', map = null;
+  let EV = [], view = new Date(today.getFullYear(), today.getMonth(), 1), sel = null, place = 'All', dstyle = 'All', map = null;
+
+  const PLACES = ['All', 'Belgrade', 'Novi Sad', 'Rest of Serbia', 'Region'];
+  const STYLES2 = ['All', 'bachata', 'sensual', 'salsa', 'kizomba'];
+  const placeOf = (e) => (e.country && e.country !== 'Serbia' ? 'Region' : e.city === 'Belgrade' ? 'Belgrade' : e.city === 'Novi Sad' ? 'Novi Sad' : 'Rest of Serbia');
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const pass = (e) => (place === 'All' || placeOf(e) === place) && (dstyle === 'All' || (e.styles || []).includes(dstyle));
+  const upcoming = () => EV.filter((e) => lastDay(e) >= todayIso && pass(e));
+  const pastOnes = () => EV.filter((e) => lastDay(e) < todayIso && lastDay(e) >= monthAgo).sort((a, b) => lastDay(b).localeCompare(lastDay(a)));
+  const covers = (e, k) => e.date <= k && k <= lastDay(e);
 
   const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-  const TYPEC = {Social: '#ff4d7d', Party: '#ff7a59', Workshop: '#ffb347', Festival: '#ff9eb5'};
+  const TYPEC = {Social: '#ff4d7d', Party: '#ff7a59', Workshop: '#ffb347', Festival: '#ff9eb5', Ball: '#ffd27a'};
   /* poster art for events without a picture: a night sky, a moon and the music as waves */
   const art = (e) => {
     const h = hash(e.id || e.title), c = TYPEC[e.type] || '#ff4d7d', mx = 60 + (h % 260), my = 40 + ((h >> 8) % 60), r = 26 + ((h >> 4) % 22), id = 'g' + (h % 99999);
@@ -608,60 +656,76 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <rect width="400" height="225" fill="url(#${id}b)"/>${stars}<circle cx="${mx + 30}" cy="${my}" r="${r * 2.4}" fill="url(#${id}m)" opacity=".35"/>
       <circle cx="${mx + 30}" cy="${my}" r="${r}" fill="url(#${id}m)"/>${waves}</svg>`;
   };
-  const poster = (e) => { const img = safeUrl(e.image); const d = day(e);
-    return `<div class="poster">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : art(e)}
-      <div class="badge"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3).toUpperCase()}</small></div><span class="ptype">${esc(e.type)}</span></div>`; };
-  const when = (e) => { const n = Math.round((day(e) - new Date(todayIso + 'T12:00')) / 864e5);
-    return n === 0 ? 'Tonight' : n === 1 ? 'Tomorrow' : n < 7 ? `This ${DOW[day(e).getDay()]}` : `In ${n} days`; };
-  const where = (e) => [e.venue, e.city].filter(Boolean).map(esc).join(', ');
-  const dirs = (e) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(isFinite(e.lat) && isFinite(e.lng) ? `${e.lat},${e.lng}` : [e.venue, e.address, e.city, 'Serbia'].filter(Boolean).join(', '));
+  const badge = (e) => { const a = day(e), b = dd(lastDay(e)), m = (d) => MON[d.getMonth()].slice(0, 3).toUpperCase();
+    if (lastDay(e) === e.date) return `<b>${a.getDate()}</b><small>${m(a)}</small>`;
+    return a.getMonth() === b.getMonth() ? `<b>${a.getDate()}–${b.getDate()}</b><small>${m(a)}</small>` : `<b>${a.getDate()}</b><small>${m(a)} – ${b.getDate()} ${m(b)}</small>`; };
+  const poster = (e) => { const img = safeUrl(e.image);
+    return `<div class="poster">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : art(e)}<div class="badge">${badge(e)}</div><span class="ptype">${esc(e.type)}</span></div>`; };
+  const when = (e) => { if (covers(e, todayIso) && lastDay(e) !== e.date) return 'Happening now';
+    const n = Math.round((day(e) - dd(todayIso)) / 864e5);
+    return n === 0 ? 'Tonight' : n === 1 ? 'Tomorrow' : n < 7 ? `This ${DOW[day(e).getDay()]}` : n < 60 ? `In ${n} days` : `${MON[day(e).getMonth()]} ${day(e).getFullYear()}`; };
+  const timeText = (e, long) => { const a = day(e);
+    if (lastDay(e) !== e.date) { const b = dd(lastDay(e)); return `${a.getDate()} ${MON[a.getMonth()].slice(0, 3)} – ${b.getDate()} ${MON[b.getMonth()].slice(0, 3)}${long ? ' ' + b.getFullYear() : ''}${e.time ? ` · from ${esc(e.time)}` : ''}`; }
+    return `${long ? DOW[a.getDay()] + ' ' + a.getDate() + ' ' + MON[a.getMonth()] + ' ' + a.getFullYear() : DOW[a.getDay()].slice(0, 3)}${e.time ? ` · ${esc(e.time)}${e.end ? '–' + esc(e.end) : ''}` : ''}`; };
+  const where = (e) => [e.venue !== e.city ? e.venue : '', e.city, e.country && e.country !== 'Serbia' ? e.country : ''].filter(Boolean).map(esc).join(', ');
+  const tags = (e) => (e.styles && e.styles.length ? `<div class="tags">${e.styles.map((s) => `<span class="tg">${esc(cap(s))}</span>`).join('')}</div>` : '');
+  const dirs = (e) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(isFinite(e.lat) && isFinite(e.lng) ? `${e.lat},${e.lng}` : [e.venue, e.address, e.city, e.country].filter(Boolean).join(', '));
   const gcal = (e) => {
-    const s = e.date.replace(/-/g, '') + 'T' + e.time.replace(':', '') + '00';
-    let endDate = e.date; if (e.end && e.end < e.time) { const n = day(e); n.setDate(n.getDate() + 1); endDate = iso(n); }
-    const f = endDate.replace(/-/g, '') + 'T' + (e.end || e.time).replace(':', '') + '00';
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) + '&dates=' + s + '/' + f +
-      '&ctz=Europe/Belgrade&location=' + encodeURIComponent([e.venue, e.address, e.city].filter(Boolean).join(', ')) + (safeUrl(e.url) ? '&details=' + encodeURIComponent(e.url) : '');
+    let dates;
+    if (!e.time) { const n = dd(lastDay(e)); n.setDate(n.getDate() + 1); dates = e.date.replace(/-/g, '') + '/' + iso(n).replace(/-/g, ''); }
+    else { let endDate = lastDay(e); if (e.end && e.end < e.time && endDate === e.date) { const n = day(e); n.setDate(n.getDate() + 1); endDate = iso(n); }
+      dates = e.date.replace(/-/g, '') + 'T' + e.time.replace(':', '') + '00/' + endDate.replace(/-/g, '') + 'T' + (e.end || e.time).replace(':', '') + '00'; }
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) + '&dates=' + dates +
+      '&ctz=Europe/Belgrade&location=' + encodeURIComponent([e.venue, e.address, e.city, e.country].filter(Boolean).join(', ')) + (safeUrl(e.url) ? '&details=' + encodeURIComponent(e.url) : '');
   };
-  const visible = () => EV.filter((e) => (city === 'All' || e.city === city) && e.date >= todayIso);
+  const card = (e) => `<article class="evc" data-id="${esc(e.id)}">${poster(e)}
+      <div class="evb"><h3>${esc(e.title)}</h3><div class="meta">${timeText(e)}</div><div class="meta">${where(e)}</div>${tags(e)}
+      <div class="acts"><button class="mini" type="button" data-open="${esc(e.id)}">Details</button><a class="mini" href="${dirs(e)}">Directions</a></div></div></article>`;
 
-  const renderFilters = () => { const cities = ['All', ...new Set(EV.map((e) => e.city).filter(Boolean))];
-    $('#filters').innerHTML = cities.map((c) => `<button type="button" class="chip ${c === city ? 'on' : ''}" data-city="${esc(c)}">${c === 'All' ? 'All of Serbia' : esc(c)}</button>`).join(''); };
-  const renderFeature = () => { const e = visible()[0];
-    $('#feature').innerHTML = e ? `<article class="feature" data-id="${esc(e.id)}">${poster(e)}<div class="fb"><span class="soon">Next up · ${when(e)}</span>
-      <h3>${esc(e.title)}</h3><div class="meta">${DOW[day(e).getDay()]} ${day(e).getDate()} ${MON[day(e).getMonth()]} · ${esc(e.time)}${e.end ? '–' + esc(e.end) : ''}</div><div class="meta">${where(e)}</div>
+  const renderFilters = () => {
+    $('#filters').innerHTML = PLACES.map((c) => `<button type="button" class="chip ${c === place ? 'on' : ''}" data-place="${c}">${c === 'All' ? 'Everywhere' : c === 'Region' ? 'Region' : c}</button>`).join('');
+    $('#sfilters').innerHTML = STYLES2.map((c) => `<button type="button" class="chip st ${c === dstyle ? 'on' : ''}" data-st="${c}">${c === 'All' ? 'All styles' : cap(c)}</button>`).join('');
+  };
+  const renderFeature = () => { const e = EV.filter((x) => lastDay(x) >= todayIso)[0];
+    $('#feature').innerHTML = e ? `<article class="feature" data-id="${esc(e.id)}">${poster(e)}<div class="fb"><span class="soon ${when(e) === 'Happening now' ? 'live' : ''}">${when(e) === 'Happening now' ? 'Happening now' : 'Next up · ' + when(e)}</span>
+      <h3>${esc(e.title)}</h3><div class="meta">${timeText(e, true)}</div><div class="meta">${where(e)}</div>${tags(e)}
       <div class="acts"><button class="mini hot" type="button" data-open="${esc(e.id)}">Details</button><a class="mini" href="${dirs(e)}">Directions</a></div></div></article>` : ''; };
   const renderGrid = () => {
     $('#mlabel').textContent = `${MON[view.getMonth()]} ${view.getFullYear()}`;
-    const first = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-    const has = new Set(visible().map((e) => e.date));
+    const first = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(), up = upcoming();
     let h = ['Mo','Tu','We','Th','Fr','Sa','Su'].map((d) => `<div class="dow">${d}</div>`).join('');
     for (let i = 0; i < first; i++) h += '<span></span>';
-    for (let d = 1; d <= days; d++) { const k = iso(new Date(view.getFullYear(), view.getMonth(), d));
-      h += `<button type="button" class="day ${has.has(k) ? 'has' : ''} ${k === todayIso ? 'today' : ''} ${k === sel ? 'sel' : ''} ${k < todayIso ? 'out' : ''}" data-d="${k}" aria-label="${d} ${MON[view.getMonth()]}${has.has(k) ? ', has events' : ''}">${d}</button>`; }
+    for (let d = 1; d <= days; d++) { const k = iso(new Date(view.getFullYear(), view.getMonth(), d)), has = k >= todayIso && up.some((e) => covers(e, k));
+      h += `<button type="button" class="day ${has ? 'has' : ''} ${k === todayIso ? 'today' : ''} ${k === sel ? 'sel' : ''} ${k < todayIso ? 'out' : ''}" data-d="${k}" aria-label="${d} ${MON[view.getMonth()]}${has ? ', has events' : ''}">${d}</button>`; }
     $('#grid').innerHTML = h;
   };
   const renderList = () => {
-    let items = visible(); if (!sel) items = items.slice(1); else items = items.filter((e) => e.date === sel);
-    const head = sel ? `<p class="meta" style="margin-bottom:12px">${DOW[new Date(sel + 'T12:00').getDay()]} ${+sel.slice(8)} ${MON[+sel.slice(5, 7) - 1]} · <a href="#events" id="clear">show all</a></p>` : '';
-    $('#list').innerHTML = head + (items.length ? `<div class="cards">${items.slice(0, 12).map((e) => `<article class="evc" data-id="${esc(e.id)}">${poster(e)}
-      <div class="evb"><h3>${esc(e.title)}</h3><div class="meta">${DOW[day(e).getDay()].slice(0, 3)} · ${esc(e.time)}${e.end ? '–' + esc(e.end) : ''}</div><div class="meta">${where(e)}</div>
-      <div class="acts"><button class="mini" type="button" data-open="${esc(e.id)}">Details</button><a class="mini" href="${dirs(e)}">Directions</a></div></div></article>`).join('')}</div>`
-      : `<div class="empty">${sel ? 'Nothing on this day yet. Pick a day with a pink dot.' : 'More events coming soon.'}</div>`);
+    let items = upcoming(); if (sel) items = items.filter((e) => covers(e, sel));
+    const head = sel ? `<p class="meta" style="margin-bottom:12px">${DOW[dd(sel).getDay()]} ${+sel.slice(8)} ${MON[+sel.slice(5, 7) - 1]} · <a href="#events" id="clear">show all</a></p>` : '';
+    $('#list').innerHTML = head + (items.length ? `<div class="cards">${items.slice(0, 24).map(card).join('')}</div>`
+      : `<div class="empty">${sel ? 'Nothing on this day yet. Pick a day with a pink dot.' : 'Nothing matches these filters yet.'}</div>`);
     const c = $('#clear'); if (c) c.addEventListener('click', (ev) => { ev.preventDefault(); sel = null; renderAll(); });
   };
-  const renderAll = () => { renderFilters(); renderFeature(); renderGrid(); renderList(); if (map) drawPins(); };
+  let pastAll = false;
+  const renderPast = () => { const p = pastOnes();
+    $('#past').hidden = !p.length;
+    $('#pastlist').innerHTML = `<div class="cards">${(pastAll ? p : p.slice(0, 6)).map(card).join('')}</div>` +
+      (p.length > 6 ? `<button class="mini more" type="button" id="pastmore">${pastAll ? 'Show fewer' : `Show all ${p.length}`}</button>` : '');
+    const b = $('#pastmore'); if (b) b.addEventListener('click', () => { pastAll = !pastAll; renderPast(); });
+  };
+  const renderAll = () => { renderFilters(); renderFeature(); renderGrid(); renderList(); renderPast(); if (map) drawPins(); };
 
   /* details sheet */
   const dlg = document.createElement('dialog'); dlg.id = 'evd'; document.body.appendChild(dlg);
-  const openEvent = (id) => { const e = EV.find((x) => String(x.id) === String(id)); if (!e) return; const d = day(e);
+  const openEvent = (id) => { const e = EV.find((x) => String(x.id) === String(id)); if (!e) return; const ended = lastDay(e) < todayIso;
     dlg.innerHTML = `<button class="x" type="button" aria-label="Close" data-close>×</button>${poster(e)}<div class="db">
-      <span class="soon">${when(e)}</span><h3>${esc(e.title)}</h3>${e.about ? `<p>${esc(e.about)}</p>` : ''}
-      <dl class="facts"><dt>When</dt><dd>${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} · ${esc(e.time)}${e.end ? '–' + esc(e.end) : ''}</dd>
-      <dt>Where</dt><dd>${where(e)}${e.address && e.address !== [e.venue, e.city].filter(Boolean).join(', ') ? `<br><span class="meta">${esc(e.address)}</span>` : ''}</dd>
+      <span class="soon ${when(e) === 'Happening now' ? 'live' : ''}">${ended ? 'Ended' : when(e)}</span><h3>${esc(e.title)}</h3>${tags(e)}${e.about ? `<p style="margin-top:10px">${esc(e.about)}</p>` : ''}
+      <dl class="facts"><dt>When</dt><dd>${timeText(e, true)}</dd>
+      <dt>Where</dt><dd>${where(e)}${e.address && e.address !== e.city && e.address !== [e.venue, e.city].filter(Boolean).join(', ') ? `<br><span class="meta">${esc(e.address)}</span>` : ''}</dd>
       ${e.organizer ? `<dt>Hosted by</dt><dd>${esc(e.organizer)}</dd>` : ''}${e.price ? `<dt>Entry</dt><dd>${esc(e.price)}</dd>` : ''}</dl>
-      <div class="acts"><a class="mini hot" href="${dirs(e)}">Directions</a><a class="mini" href="${gcal(e)}">Add to calendar</a>
-      ${safeUrl(e.url) ? `<a class="mini" href="${esc(e.url)}">Event page</a>` : ''}<button class="mini" type="button" data-share="${esc(e.id)}">Share</button>
-      ${isFinite(e.lat) ? `<button class="mini" type="button" data-onmap="${esc(e.id)}">Show on map</button>` : ''}</div></div>`;
+      <div class="acts">${ended ? '' : `<a class="mini hot" href="${dirs(e)}">Directions</a><a class="mini" href="${gcal(e)}">Add to calendar</a>`}
+      ${safeUrl(e.url) ? `<a class="mini ${ended ? 'hot' : ''}" href="${esc(e.url)}">Event on Facebook</a>` : ''}<button class="mini" type="button" data-share="${esc(e.id)}">Share</button>
+      ${!ended && isFinite(e.lat) ? `<button class="mini" type="button" data-onmap="${esc(e.id)}">Show on map</button>` : ''}</div></div>`;
     try { dlg.showModal(); } catch (err) { dlg.setAttribute('open', ''); }
     try { history.replaceState(null, '', '#ev-' + e.id); } catch (err) {}
   };
@@ -672,7 +736,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     if (sh) { const e = EV.find((x) => String(x.id) === sh.dataset.share), link = location.href.split('#')[0] + '#ev-' + e.id;
       try { if (navigator.share) await navigator.share({title: e.title, text: `${e.title} · ${where(e)}`, url: link}); else { await navigator.clipboard.writeText(link); sh.textContent = 'Link copied'; } }
       catch (err) { sh.textContent = 'Copy failed'; } }
-    const om = ev.target.closest('[data-onmap]'); if (om) { closeDlg(); setView('map', om.dataset.onmap); }
+    const om = ev.target.closest('[data-onmap]'); if (om) { closeDlg(); setView('map', om.dataset.onmap); $('#events').scrollIntoView(); }
   });
 
   /* map view: Leaflet and OpenStreetMap, loaded only when asked for */
@@ -683,15 +747,15 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   });
   let pins = null;
   const drawPins = () => { if (!map) return; pins.clearLayers(); const pts = [];
-    visible().filter((e) => isFinite(e.lat) && isFinite(e.lng)).forEach((e) => { const d = day(e);
+    upcoming().filter((e) => isFinite(e.lat) && isFinite(e.lng)).forEach((e) => {
       const m = L.marker([e.lat, e.lng], {icon: L.divIcon({className: '', html: '<div class="pin"></div>', iconSize: [18, 18]})});
-      m.bindPopup(`<b>${esc(e.title)}</b><br>${d.getDate()} ${MON[d.getMonth()].slice(0, 3)} · ${esc(e.time)}<br>${where(e)}<br><a href="#" data-open="${esc(e.id)}">Details</a> · <a href="${dirs(e)}">Directions</a>`);
+      m.bindPopup(`<b>${esc(e.title)}</b><br>${timeText(e)}<br>${where(e)}<br><a href="#" data-open="${esc(e.id)}">Details</a> · <a href="${dirs(e)}">Directions</a>`);
       m.eid = e.id; pins.addLayer(m); pts.push([e.lat, e.lng]); });
     if (pts.length) map.fitBounds(pts, {padding: [40, 40], maxZoom: 13});
   };
   const setView = async (v, focus) => {
-    mode2 = v; document.querySelectorAll('[data-view]').forEach((b) => { const on = b.dataset.view === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    $('#listview').hidden = v !== 'list'; $('#mapview').hidden = v !== 'map'; $('#feature').hidden = v !== 'list';
+    document.querySelectorAll('[data-view]').forEach((b) => { const on = b.dataset.view === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    $('#listview').hidden = v !== 'list'; $('#mapview').hidden = v !== 'map';
     if (v !== 'map') return;
     try {
       await loadLeaflet();
@@ -704,9 +768,10 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   };
 
   document.addEventListener('click', (ev) => { const o = ev.target.closest('[data-open]'); if (o) { ev.preventDefault(); openEvent(o.dataset.open); return; }
-    const card = ev.target.closest('.evc, .feature'); if (card && !ev.target.closest('a, button')) openEvent(card.dataset.id); });
+    const c = ev.target.closest('.evc, .feature'); if (c && !ev.target.closest('a, button')) openEvent(c.dataset.id); });
   $('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; sel = sel === b.dataset.d ? null : b.dataset.d; renderGrid(); renderList(); });
-  $('#filters').addEventListener('click', (e) => { const b = e.target.closest('[data-city]'); if (!b) return; city = b.dataset.city; sel = null; renderAll(); });
+  $('#filters').addEventListener('click', (e) => { const b = e.target.closest('[data-place]'); if (!b) return; place = b.dataset.place; sel = null; renderAll(); });
+  $('#sfilters').addEventListener('click', (e) => { const b = e.target.closest('[data-st]'); if (!b) return; dstyle = b.dataset.st; sel = null; renderAll(); });
   document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
   $('#prev').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderGrid(); });
   $('#next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderGrid(); });
@@ -714,9 +779,9 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   fetch('events.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : Promise.reject())).then((data) => {
     EV = (data.events || []).filter((e) => e && e.date && e.title).map((e, i) => ({...e, id: e.id || 'e' + i}))
       .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
-    const up = visible()[0]; if (up) view = new Date(day(up).getFullYear(), day(up).getMonth(), 1);
-    $('#evnote').textContent = data.sample ? 'Sample events for the preview. The real ones arrive from the Bachata Serbia group once ingestion is connected.'
-      : (data.updated ? `Updated ${data.updated} from the Bachata Serbia group.` : '');
+    const up = EV.find((e) => lastDay(e) >= todayIso); if (up) view = new Date(day(up).getFullYear(), day(up).getMonth(), 1);
+    const u = data.updated ? dd(data.updated) : null;
+    $('#evnote').textContent = data.sample ? 'Sample events for the preview.' : (u ? `Updated ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()} from the Bachata Serbia group. Times and places can change, so check the event page before you go.` : '');
     renderAll();
     const m = location.hash.match(/^#ev-(.+)$/); if (m) openEvent(decodeURIComponent(m[1]));
   }).catch(() => { $('#list').innerHTML = '<div class="empty">Events could not load right now.</div>'; renderGrid(); });
@@ -726,9 +791,9 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     gsap.registerPlugin(ScrollTrigger);
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.hero h1, .hero .lede, .hero .ctrl', {autoAlpha: 0, y: 24, duration: 0.8, stagger: 0.12, ease: 'power3.out'});
-      gsap.from('.floor', {autoAlpha: 0, y: 40, rotate: -2, duration: 1, ease: 'power3.out', delay: 0.2});
+      gsap.from('#feature', {autoAlpha: 0, y: 40, duration: 1, ease: 'power3.out', delay: 0.2});
       gsap.to('.moon', {y: 10, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut'});
-      gsap.utils.toArray('section.band').forEach((s) => gsap.from(s.querySelectorAll('h2, .card, .month, .pad, .score, .mix'), {
+      gsap.utils.toArray('section.band').forEach((s) => gsap.from(s.querySelectorAll('h2, .card, .month, .pad, .score, .mix, .floor'), {
         autoAlpha: 0, y: 22, duration: 0.6, stagger: 0.07, ease: 'power2.out', scrollTrigger: {trigger: s, start: 'top 80%', once: true}
       }));
     });

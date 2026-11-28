@@ -8,7 +8,7 @@ A static site, with no build step. Copy the folder to any static host, or serve 
 
 - `index.html` has the page: the interactive basic step, the tap-on-1 game, the events and the mix player.
 - `audio/` holds the three style loops (Dominican, Moderna, Sensual), all cut on a bar line. In `TRACKS` in `index.html`, `beat` is the beat period in seconds, `first` is the count the loop starts on, and `nudge` is a fine offset in seconds.
-- `events.json` holds the events. Every event is in Serbia.
+- `events.json` holds the events: Serbia first, plus nearby festivals. Upcoming events come first, and those that ended in the last 30 days appear under "The past month".
 
 ## Adding a mix
 
@@ -23,8 +23,11 @@ Append an entry to `MIXES` in `index.html`:
 | field | required | notes |
 |---|---|---|
 | `id` | yes | unique and stable; used in share links (`#ev-<id>`) |
-| `title`, `type` | yes | `type` is one of Social, Party, Workshop or Festival |
-| `date`, `time`, `end` | `date` and `time` | `YYYY-MM-DD` and `HH:MM`; an `end` earlier than `time` means after midnight |
+| `title`, `type` | yes | `type` is one of Social, Party, Workshop, Festival or Ball |
+| `date`, `time`, `end` | `date` | `YYYY-MM-DD` and `HH:MM`; an `end` earlier than `time` means after midnight; leave `time` empty when it is unknown |
+| `end_date` | no | last day of a multi-day event |
+| `styles` | no | any of bachata, sensual, salsa, kizomba |
+| `country` | yes | `Serbia` or the neighbouring country; anything outside Serbia is filed under Region |
 | `city`, `venue`, `address` | city | |
 | `lat`, `lng` | no | puts a pin on the map and gives exact directions |
 | `image` | no | poster URL; without one, poster art is generated |
