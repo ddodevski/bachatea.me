@@ -623,6 +623,27 @@
    "organizer": "Timbao škola plesa",
    "about": "Three salsa, three bachata, repeat: two rooms, the same music, one party.",
    "url": "https://www.facebook.com/events/1858384422170587/"
+  },
+  {
+   "id": "salsa-lazarevac-2026-11-27",
+   "title": "Salsa žurka Lazarevac",
+   "type": "Party",
+   "date": "2026-11-27",
+   "time": "21:00",
+   "end": "",
+   "styles": [
+    "salsa"
+   ],
+   "city": "Lazarevac",
+   "country": "Serbia",
+   "venue": "Maestro Bass Caffe",
+   "address": "Branka Radičevića 27, Lazarevac",
+   "lat": 44.3786,
+   "lng": 20.2569,
+   "organizer": "Salsa Lazarevac and Salsa Fabrika",
+   "price": "300 RSD",
+   "about": "An evening of salsa with DJ Anema, for dancers and for anyone who wants to try it.",
+   "image": "images/salsa-lazarevac-2026-11-27.webp"
   }
  ]
 }
