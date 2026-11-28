@@ -112,6 +112,20 @@ input[type=range]{accent-color:var(--pink);width:120px}
 .mixes p{margin:0;color:var(--soft)}
 .vinyl{width:64px;height:64px;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);position:relative}
 .vinyl::after{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--pink)}
+.mixes .wrap{display:block}
+.mixhead{margin-bottom:22px}
+.mixlist{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.mix{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.mix button.pp{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.mix button.pp:hover,.mix.on button.pp{background:var(--pink);border-color:var(--pink);color:#1d0714}
+.mix .t{font-weight:600}
+.mix .s{font-size:13px;color:var(--soft)}
+.mix .time{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mix .bar3{grid-column:2/4;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;display:none;position:relative}
+.mix.on .bar3{display:block}
+.mix .bar3 i{position:absolute;inset:0 auto 0 0;width:0;background:var(--pink);border-radius:3px}
+.vinyl.spin{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
 footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 
@@ -217,10 +231,13 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   <div><a class="btn" href="https://www.facebook.com/share/g/1V5zUwfTvk/">Join the group</a></div>
 </div></section>
 
-<section class="band mixes" id="mixes" style="padding-block:36px"><div class="wrap">
-  <div style="display:flex;gap:18px;align-items:center"><div class="vinyl" aria-hidden="true"></div>
-    <div><h3>Where passion meets the playlist</h3><p>DJ DaX in the mix: late-night sets for practice and after-parties.</p></div></div>
-  <a class="btn" href="https://bachata.rs/bachateame/">▶ Listen to the mixes</a>
+<section class="band mixes" id="mixes"><div class="wrap">
+  <div class="mixhead">
+    <div style="display:flex;gap:18px;align-items:center"><div class="vinyl" id="vinyl" aria-hidden="true"></div>
+      <div><h2 style="margin:0">Where passion meets the playlist</h2><p style="margin:6px 0 0">DJ DaX in the mix: late-night sets for practice and after-parties.</p></div></div>
+  </div>
+  <ol class="mixlist" id="mixlist"></ol>
+  <audio id="mixaudio" preload="none"></audio>
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="wrap">
@@ -412,6 +429,45 @@ window.EVENTS = [
       : 'Keep going: count out loud with the feet above.';
     if (hasG && !reduce) gsap.fromTo('#pad', {scale: 0.96}, {scale: 1, duration: 0.25, ease: 'back.out(3)'});
   });
+
+
+  /* ---------- DJ DaX mixes, streamed from bachata.rs ---------- */
+  const MIXES = [
+    {t:'December Mix No. 3', s:'Bachata', f:'Dj DaX - December Mix No3.mp3'},
+    {t:'February Bachata Mix 9', s:'Bachata', f:'Dj DaX - February Bachata Mix9.mp3'},
+    {t:'French Connection', s:'Kizomba', f:'Dj DaX - French Connection Kizomba mix.mp3'},
+    {t:'OZ, Part 1', s:'Mix', f:'OZ Part1.mp3'},
+    {t:'OZ, Part 2', s:'Mix', f:'OZ Part2.mp3'}
+  ];
+  const mixUrl = (f) => 'https://bachata.rs/mp3/' + encodeURIComponent(f);
+  const au = $('#mixaudio'), ml = $('#mixlist');
+  const fmt = (x) => (isFinite(x) ? `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}` : '–:––');
+  ml.innerHTML = MIXES.map((m, k) => `<li class="mix" data-k="${k}"><button class="pp" type="button" aria-label="Play ${esc(m.t)}">▶</button>
+    <div><div class="t">${esc(m.t)}</div><div class="s">DJ DaX · ${esc(m.s)}</div></div><span class="time">–:––</span><div class="bar3"><i></i></div></li>`).join('');
+  let cur = -1;
+  const rows = [...ml.children];
+  const paint = () => rows.forEach((r, k) => {
+    const on = k === cur; r.classList.toggle('on', on);
+    r.querySelector('.pp').textContent = on && !au.paused ? '❚❚' : '▶';
+    $('#vinyl').classList.toggle('spin', cur >= 0 && !au.paused && !reduce);
+  });
+  ml.addEventListener('click', (e) => {
+    const row = e.target.closest('.mix'); if (!row) return; const k = +row.dataset.k;
+    if (e.target.closest('.bar3')) { const b = row.querySelector('.bar3').getBoundingClientRect();
+      if (k === cur && isFinite(au.duration)) au.currentTime = au.duration * (e.clientX - b.left) / b.width; return; }
+    if (!e.target.closest('.pp')) return;
+    if (k === cur) { au.paused ? au.play().catch(() => {}) : au.pause(); return; }
+    if (playing) stop();
+    cur = k; au.src = mixUrl(MIXES[k].f); au.play().catch(() => { row.querySelector('.s').textContent = 'Could not load this mix right now.'; });
+    paint();
+  });
+  au.addEventListener('play', () => { if (playing) stop(); paint(); });
+  au.addEventListener('pause', paint);
+  au.addEventListener('ended', () => { const n = cur + 1 < MIXES.length ? cur + 1 : -1; if (n < 0) { cur = -1; paint(); return; } cur = n; au.src = mixUrl(MIXES[n].f); au.play().catch(() => {}); paint(); });
+  au.addEventListener('timeupdate', () => { if (cur < 0) return; const r = rows[cur];
+    r.querySelector('.time').textContent = `${fmt(au.currentTime)} / ${fmt(au.duration)}`;
+    r.querySelector('.bar3 i').style.width = (isFinite(au.duration) ? 100 * au.currentTime / au.duration : 0) + '%'; });
+  $('#play').addEventListener('click', () => { if (!au.paused) au.pause(); });
 
   /* ---------- calendar ---------- */
   const EV = (window.EVENTS || []).slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
