@@ -248,7 +248,7 @@ window.EVENTS = [
 
   /* ---------- styles ---------- */
   const STYLES = {
-    dominican: {name:'Dominican', bpm:132, k:'Where it was born', d:'Fast, playful footwork and syncopation on the spot. Partners stay close and the feet do the talking.'},
+    dominican: {name:'Dominican', bpm:132, k:'Where it was born', d:'Danced in a box: side, close, forward, tap, then side, close, back, tap. Fast, playful footwork, partners close, the feet do the talking.'},
     sensual:   {name:'Sensual', bpm:111, k:'Born in Spain', d:'Slower music, body waves, head rolls and long connected movement. The tap often melts into the body.'},
     moderna:   {name:'Moderna', bpm:125, k:'What most socials dance', d:'The international social style: turns and patterns from salsa, a little sensual body movement, the basic as home.'}
   };
@@ -256,17 +256,25 @@ window.EVENTS = [
     `<div class="card"><div class="k">${s.k}</div><h3>${s.name}</h3><p>${s.d}</p><button class="btn ghost" type="button" data-style="${id}">Hear it at ${s.bpm} BPM</button></div>`).join('');
 
   /* ---------- the basic: positions after each count (L, R) ---------- */
-  const POS = [[-3,1],[-3,-1],[-5,-1],[-5,-3],[-5,-1],[-3,-1],[-3,1],[-1,1]];
+  /* each count: [L x, L y, R x, R y]; y < 0 is forward */
+  const SIDE = [[-3,0,1,0],[-3,0,-1,0],[-5,0,-1,0],[-5,0,-3,0],[-5,0,-1,0],[-3,0,-1,0],[-3,0,1,0],[-1,0,1,0]];
+  const BOX  = [[-2,0,1,0],[-2,0,0,0],[-2,-2,0,0],[-2,-2,0,-2],[-2,-2,2,-2],[0,-2,2,-2],[0,-2,2,0],[0,0,2,0]];
+  const HINTS = {
+    side: ['Step left','Close','Step left','Tap: touch the floor, no weight','Step right','Close','Step right','Tap: touch the floor, no weight'],
+    box:  ['Left foot to the side','Right foot closes','Left foot forward','Tap: touch the floor, no weight','Right foot to the side','Left foot closes','Right foot back','Tap: touch the floor, no weight']
+  };
+  const pattern = () => (style === 'dominican' ? 'box' : 'side');
+  const home = () => (pattern() === 'box' ? [0, 0, 2, 0] : [-1, 0, 1, 0]);
   const TAP = [3, 7];
-  const U = 30, CX = 240, FY = 120;
+  const U = 30, CX = 240, FY = 150;
   const L = $('#L'), R = $('#R');
-  const setFoot = (el, x, lift, instant) => {
-    const tx = CX + x * U, ty = FY - (lift ? 14 : 0), sc = lift ? 0.92 : 1;
+  const setFoot = (el, x, y, lift, instant) => {
+    const tx = CX + x * U, ty = FY + y * U - (lift ? 14 : 0), sc = lift ? 0.92 : 1;
     if (hasG && !instant && !reduce) gsap.to(el, {attr:{transform:`translate(${tx},${ty}) scale(${sc})`}, duration:0.16, ease:'power2.out'});
     else el.setAttribute('transform', `translate(${tx},${ty}) scale(${sc})`);
     el.setAttribute('fill', lift ? '#ffb347' : '#ffd9e4');
   };
-  setFoot(L, -1, false, true); setFoot(R, 1, false, true);
+  const goHome = () => { const h = home(); setFoot(L, h[0], h[1], false, true); setFoot(R, h[2], h[3], false, true); };
 
   const countsEl = $('#counts');
   countsEl.innerHTML = [1,2,3,4,5,6,7,8].map((n, i) => `<b class="${TAP.includes(i) ? 'tap' : ''}">${TAP.includes(i) ? 'tap' : n}</b>`).join('');
@@ -274,11 +282,11 @@ window.EVENTS = [
 
   const showCount = (i) => {
     chips.forEach((c, j) => c.classList.toggle('on', j === i));
-    const [lx, rx] = POS[i];
+    const [lx, ly, rx, ry] = (pattern() === 'box' ? BOX : SIDE)[i];
     const leftTaps = false, rightTaps = i === 3, leftTap8 = i === 7;
-    setFoot(L, lx, leftTap8, false);
-    setFoot(R, rx, rightTaps, false);
-    $('#hint').textContent = TAP.includes(i) ? 'Tap: touch the floor, no weight' : (i < 4 ? 'Travel left' : 'Travel right');
+    setFoot(L, lx, ly, leftTap8, false);
+    setFoot(R, rx, ry, rightTaps, false);
+    $('#hint').textContent = HINTS[pattern()][i];
   };
 
   /* ---------- audio: a bachata groove made in the browser ---------- */
@@ -366,12 +374,13 @@ window.EVENTS = [
     if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; }
     $('#play').textContent = '▶ Play'; $('#play').setAttribute('aria-pressed', 'false');
     $('#pad').disabled = true; chips.forEach((c) => c.classList.remove('on'));
-    setFoot(L, -1, false, true); setFoot(R, 1, false, true);
+    goHome();
     $('#hint').textContent = 'Press play. Turn your sound on.';
   };
+  goHome();
   $('#play').addEventListener('click', () => (playing ? stop() : start()));
   $('#tempo').addEventListener('input', (e) => { bpm = +e.target.value; $('#bpmv').textContent = bpm; });
-  const setStyle = (id) => { const was = playing; if (was) stop(); style = id; $('#style').value = id; bpm = STYLES[id].bpm; $('#tempo').value = bpm; $('#bpmv').textContent = bpm; if (was) start(); };
+  const setStyle = (id) => { const was = playing; if (was) stop(); style = id; $('#style').value = id; bpm = STYLES[id].bpm; $('#tempo').value = bpm; $('#bpmv').textContent = bpm; if (was) start(); else goHome(); };
   $('#style').addEventListener('change', (e) => setStyle(e.target.value));
   document.querySelectorAll('[data-style]').forEach((b) => b.addEventListener('click', () => {
     setStyle(b.dataset.style); if (!playing) start();
