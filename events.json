@@ -591,6 +591,27 @@
    "country": "Serbia",
    "organizer": "In Motion",
    "url": "https://www.facebook.com/events/1124937879921249/"
+  },
+  {
+   "id": "timbao-33-2026-12-04",
+   "title": "TIMBAO 3·3 Social Night",
+   "type": "Social",
+   "date": "2026-12-04",
+   "time": "21:00",
+   "end": "01:00",
+   "styles": [
+    "salsa",
+    "bachata"
+   ],
+   "city": "Belgrade",
+   "country": "Serbia",
+   "venue": "Timbao",
+   "address": "Kosovska 20, Belgrade",
+   "lat": 44.81365,
+   "lng": 20.46415,
+   "organizer": "Timbao škola plesa",
+   "about": "Three salsa, three bachata, repeat: two rooms, the same music, one party.",
+   "url": "https://www.facebook.com/events/1858384422170587/"
   }
  ]
 }
