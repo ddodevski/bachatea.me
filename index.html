@@ -660,7 +660,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     if (lastDay(e) === e.date) return `<b>${a.getDate()}</b><small>${m(a)}</small>`;
     return a.getMonth() === b.getMonth() ? `<b>${a.getDate()}–${b.getDate()}</b><small>${m(a)}</small>` : `<b>${a.getDate()}</b><small>${m(a)} – ${b.getDate()} ${m(b)}</small>`; };
   const poster = (e) => { const img = safeUrl(e.image);
-    return `<div class="poster">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : art(e)}<div class="badge">${badge(e)}</div><span class="ptype">${esc(e.type)}</span></div>`; };
+    return `<div class="poster">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-eid="${esc(e.id)}">` : art(e)}<div class="badge">${badge(e)}</div><span class="ptype">${esc(e.type)}</span></div>`; };
   const when = (e) => { if (covers(e, todayIso) && lastDay(e) !== e.date) return 'Happening now';
     const n = Math.round((day(e) - dd(todayIso)) / 864e5);
     return n === 0 ? 'Tonight' : n === 1 ? 'Tomorrow' : n < 7 ? `This ${DOW[day(e).getDay()]}` : n < 60 ? `In ${n} days` : `${MON[day(e).getMonth()]} ${day(e).getFullYear()}`; };
@@ -714,6 +714,11 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     const b = $('#pastmore'); if (b) b.addEventListener('click', () => { pastAll = !pastAll; renderPast(); });
   };
   const renderAll = () => { renderFilters(); renderFeature(); renderGrid(); renderList(); renderPast(); if (map) drawPins(); };
+
+  /* a poster link that has died falls back to the generated art */
+  document.addEventListener('error', (ev) => { const im = ev.target;
+    if (!(im instanceof HTMLImageElement) || !im.dataset.eid) return;
+    const e = EV.find((x) => String(x.id) === im.dataset.eid); if (e) { e.image = null; im.outerHTML = art(e); } }, true);
 
   /* details sheet */
   const dlg = document.createElement('dialog'); dlg.id = 'evd'; document.body.appendChild(dlg);
