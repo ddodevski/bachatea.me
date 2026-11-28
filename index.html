@@ -724,7 +724,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <dt>Where</dt><dd>${where(e)}${e.address && e.address !== e.city && e.address !== [e.venue, e.city].filter(Boolean).join(', ') ? `<br><span class="meta">${esc(e.address)}</span>` : ''}</dd>
       ${e.organizer ? `<dt>Hosted by</dt><dd>${esc(e.organizer)}</dd>` : ''}${e.price ? `<dt>Entry</dt><dd>${esc(e.price)}</dd>` : ''}</dl>
       <div class="acts">${ended ? '' : `<a class="mini hot" href="${dirs(e)}">Directions</a><a class="mini" href="${gcal(e)}">Add to calendar</a>`}
-      ${safeUrl(e.url) ? `<a class="mini ${ended ? 'hot' : ''}" href="${esc(e.url)}">Event on Facebook</a>` : ''}<button class="mini" type="button" data-share="${esc(e.id)}">Share</button>
+      ${safeUrl(e.url) ? `<a class="mini ${ended ? 'hot' : ''}" href="${esc(e.url)}">${/facebook\.com/.test(e.url) ? 'Event on Facebook' : 'Festival website'}</a>` : ''}<button class="mini" type="button" data-share="${esc(e.id)}">Share</button>
       ${!ended && isFinite(e.lat) ? `<button class="mini" type="button" data-onmap="${esc(e.id)}">Show on map</button>` : ''}</div></div>`;
     try { dlg.showModal(); } catch (err) { dlg.setAttribute('open', ''); }
     try { history.replaceState(null, '', '#ev-' + e.id); } catch (err) {}
