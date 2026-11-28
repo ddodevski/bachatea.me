@@ -291,12 +291,13 @@ window.EVENTS = [
 
   /* ---------- audio: a bachata groove made in the browser ---------- */
   let ctx = null, noise = null, playing = false, timer = null, nextT = 0, beat = 0;
-  const queue = [], ones = [];
+  const queue = [], ones = [], hist = [];
+  let errs = [], hits = [];
   let bpm = 125, style = 'moderna', src = null, mode = 'synth';
   const TRACKS = {
-    dominican: {file: 'audio/dominican.mp3', beat: 0.45396, loop: 43.5802},
-    moderna:   {file: 'audio/moderna.mp3',   beat: 0.48001, loop: 46.081},
-    sensual:   {file: 'audio/sensual.mp3',   beat: 0.53939, loop: 43.1514}
+    dominican: {file: 'audio/dominican.mp3', beat: 0.45396, loop: 43.5802, first: 5},
+    moderna:   {file: 'audio/moderna.mp3',   beat: 0.48001, loop: 46.081, first: 5},
+    sensual:   {file: 'audio/sensual.mp3',   beat: 0.53939, loop: 43.1514, first: 5}
   };
   const bufs = {};
   const lat = () => (ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0);
@@ -342,6 +343,7 @@ window.EVENTS = [
       if (mode === 'synth') schedule(nextT, i);
       queue.push({t: nextT, i});
       if (i === 0) { ones.push(nextT); if (ones.length > 40) ones.shift(); }
+      hist.push({t: nextT, i}); if (hist.length > 64) hist.shift();
       nextT += mode === 'track' ? TRACKS[style].beat : 60 / bpm; beat++;
     }
   };
@@ -353,7 +355,7 @@ window.EVENTS = [
   const start = async () => {
     if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); noise = makeNoise(); }
     try { await ctx.resume(); } catch (e) {}
-    mode = 'synth'; ones.length = 0;
+    mode = 'synth'; ones.length = 0; hist.length = 0; errs = []; hits = []; $('#taps').innerHTML = ''; $('#score').textContent = '— ms';
     if (TRACKS[style]) {
       $('#play').textContent = 'Loading…';
       try {
@@ -363,7 +365,7 @@ window.EVENTS = [
       } catch (e) { src = null; }
     }
     /* the recordings are cut on a bar line that the ear hears as 5, so start counting there */
-    playing = true; beat = mode === 'track' ? 4 : 0; queue.length = 0; nextT = ctx.currentTime + 0.1;
+    playing = true; beat = mode === 'track' ? TRACKS[style].first - 1 : 0; queue.length = 0; nextT = ctx.currentTime + 0.1;
     if (src) src.start(nextT);
     $('#tempo').disabled = mode === 'track';
     $('#src').textContent = mode === 'track' ? 'Real band recording' : (TRACKS[style] ? 'Synth groove (recording failed to load)' : 'Synth groove · recording coming soon');
@@ -390,18 +392,20 @@ window.EVENTS = [
   }));
 
   /* ---------- tap game ---------- */
-  let errs = [];
   $('#pad').addEventListener('pointerdown', (ev) => {
     ev.preventDefault();
-    if (!playing || !ones.length) return;
+    if (!playing || !hist.length) return;
     const now = ctx.currentTime - lat();
-    const near = ones.reduce((a, b) => (Math.abs(b - now) < Math.abs(a - now) ? b : a));
-    const ms = Math.round((now - near) * 1000);
-    errs.push(ms); if (errs.length > 8) errs.shift();
-    $('#taps').innerHTML = errs.map((e) => `<span>${e > 0 ? '+' : ''}${e} ms</span>`).join('');
+    const nb = hist.reduce((a, b) => (Math.abs(b.t - now) < Math.abs(a.t - now) ? b : a));
+    const ms = Math.round((now - nb.t) * 1000), cnt = nb.i + 1;
+    errs.push(ms); hits.push(cnt); if (errs.length > 8) { errs.shift(); hits.shift(); }
+    $('#taps').innerHTML = errs.map((e, k) => `<span>on ${hits[k]} · ${e > 0 ? '+' : ''}${e} ms</span>`).join('');
     const avg = Math.round(errs.reduce((s, e) => s + Math.abs(e), 0) / errs.length);
+    const tally = {}; hits.forEach((h) => { tally[h] = (tally[h] || 0) + 1; });
+    const top = +Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
     $('#score').textContent = `${avg} ms`;
     $('#verdict').textContent = errs.length < 8 ? `${8 - errs.length} taps to go.`
+      : top !== 1 && tally[top] >= 6 ? `Steady timing, but you are landing on ${top}, not on 1.`
       : avg < 60 ? 'You are on the one. See you on the floor.'
       : avg < 120 ? 'Close. Listen for the low bass note, it lands on 1.'
       : 'Keep going: count out loud with the feet above.';
