@@ -22,7 +22,8 @@
    "country": "Serbia",
    "organizer": "Bachata Congress Serbia",
    "end_date": "2026-11-30",
-   "url": "https://www.facebook.com/events/843757392082631/"
+   "url": "https://www.facebook.com/events/843757392082631/",
+   "image": "images/bcs-2026.webp"
   },
   {
    "id": "lisabon-2026-11-28",
@@ -45,7 +46,8 @@
    "organizer": "Varijanta",
    "about": "A free bachata workshop with Kate from Skopje at 20:00 (included with a ticket), then the party with DJ Lena.",
    "price": "600 RSD",
-   "url": "https://www.facebook.com/events/1640142643641777/"
+   "url": "https://www.facebook.com/events/1640142643641777/",
+   "image": "images/lisabon-2026-11-28.webp"
   },
   {
    "id": "oficirski-bal-2026",
@@ -85,7 +87,8 @@
    "organizer": "Zlatibor Latino Dance Experience",
    "end_date": "2026-12-13",
    "about": "Three days of workshops, socials and parties, and the festival's fifth birthday. Places are limited.",
-   "url": "https://www.facebook.com/events/1152598667295183/"
+   "url": "https://www.facebook.com/events/1152598667295183/",
+   "image": "images/zlatibor-led-2026.webp"
   },
   {
    "id": "zenica-cuban-2026",
@@ -106,7 +109,8 @@
    "organizer": "SPK Shadows Zenica",
    "end_date": "2026-12-13",
    "about": "The 9th Zenica CUBAN Weekend: workshops with international instructors and two parties.",
-   "url": "https://www.facebook.com/events/3597358013754135/"
+   "url": "https://www.facebook.com/events/3597358013754135/",
+   "image": "images/zenica-cuban-2026.webp"
   },
   {
    "id": "plesemo-za-njih-2026",
@@ -124,7 +128,8 @@
    "country": "Serbia",
    "organizer": "dolce_sorriso_",
    "about": "A charity dance: help an animal in need have regular meals through December.",
-   "url": "https://www.facebook.com/events/1789422355462627/"
+   "url": "https://www.facebook.com/events/1789422355462627/",
+   "image": "images/plesemo-za-njih-2026.webp"
   },
   {
    "id": "resavska-ny-2026",
@@ -142,7 +147,8 @@
    "country": "Serbia",
    "organizer": "Velike Plesne Večeri, Tango Natural Beograd and others",
    "about": "The New Year's edition of the big dance evening in Resavska 28.",
-   "url": "https://www.facebook.com/events/2298204704057870/"
+   "url": "https://www.facebook.com/events/2298204704057870/",
+   "image": "images/resavska-ny-2026.webp"
   },
   {
    "id": "nyn7-2026",
@@ -163,7 +169,8 @@
    "city": "Belgrade",
    "country": "Serbia",
    "organizer": "Varijanta",
-   "url": "https://www.facebook.com/events/2382033765870662/"
+   "url": "https://www.facebook.com/events/2382033765870662/",
+   "image": "images/nyn7-2026.webp"
   },
   {
    "id": "bachata-luxury-2027",
@@ -184,7 +191,8 @@
    "organizer": "Latina Istriana",
    "end_date": "2027-01-25",
    "about": "Workshops and masterclasses with Sia & Rezi and Julian Mr M & Varja; DJs Clau, Julian Mr M, Mega, Sam G and Elani.",
-   "url": "https://www.facebook.com/events/1068361219223199/"
+   "url": "https://www.facebook.com/events/1068361219223199/",
+   "image": "images/bachata-luxury-2027.webp"
   },
   {
    "id": "sofia-congress-2027",
@@ -611,7 +619,8 @@
    "lng": 20.46415,
    "organizer": "Timbao škola plesa",
    "about": "Three salsa, three bachata, repeat: two rooms, the same music, one party.",
-   "url": "https://www.facebook.com/events/1858384422170587/"
+   "url": "https://www.facebook.com/events/1858384422170587/",
+   "image": "images/timbao-33-2026-12-04.webp"
   }
  ]
 }
