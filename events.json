@@ -121,15 +121,16 @@
    "end": "18:30",
    "styles": [],
    "venue": "Sazonova",
-   "address": "Sazonova, Belgrade",
+   "address": "Sazonova 48, Belgrade",
    "lat": 44.79673,
    "lng": 20.47919,
    "city": "Belgrade",
    "country": "Serbia",
    "organizer": "dolce_sorriso_",
-   "about": "A charity dance: help an animal in need have regular meals through December.",
+   "about": "A charity dance workshop for all levels: every donation helps an animal in need have regular meals through December.",
    "url": "https://www.facebook.com/events/1789422355462627/",
-   "image": "images/plesemo-za-njih-2026.webp"
+   "image": "images/plesemo-za-njih-2026.webp",
+   "price": "Minimum donation 1,800 RSD"
   },
   {
    "id": "resavska-ny-2026",
@@ -146,9 +147,10 @@
    "city": "Belgrade",
    "country": "Serbia",
    "organizer": "Velike Plesne Večeri, Tango Natural Beograd and others",
-   "about": "The New Year's edition of the big dance evening in Resavska 28.",
+   "about": "The New Year's edition of the big dance evening, all dances, in the great hall of Resavska 28.",
    "url": "https://www.facebook.com/events/2298204704057870/",
-   "image": "images/resavska-ny-2026.webp"
+   "image": "images/resavska-ny-2026.webp",
+   "price": "600 RSD"
   },
   {
    "id": "nyn7-2026",
@@ -162,10 +164,10 @@
     "salsa",
     "kizomba"
    ],
-   "venue": "Knez Mihailova",
-   "address": "Knez Mihailova, Belgrade",
-   "lat": 44.8166,
-   "lng": 20.457,
+   "venue": "Svečana sala",
+   "address": "Kralja Petra 7, Belgrade",
+   "lat": 44.818,
+   "lng": 20.456,
    "city": "Belgrade",
    "country": "Serbia",
    "organizer": "Varijanta",
@@ -619,8 +621,7 @@
    "lng": 20.46415,
    "organizer": "Timbao škola plesa",
    "about": "Three salsa, three bachata, repeat: two rooms, the same music, one party.",
-   "url": "https://www.facebook.com/events/1858384422170587/",
-   "image": "images/timbao-33-2026-12-04.webp"
+   "url": "https://www.facebook.com/events/1858384422170587/"
   }
  ]
 }
