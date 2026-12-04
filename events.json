@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-04",
  "sample": false,
  "source": "Bachata Serbia Facebook group",
  "events": [
@@ -644,6 +644,72 @@
    "price": "300 RSD",
    "about": "An evening of salsa with DJ Anema, for dancers and for anyone who wants to try it.",
    "image": "images/salsa-lazarevac-2026-11-27.webp"
+  },
+  {
+   "id": "plesni-petak-2026-12-04",
+   "title": "Plesni petak",
+   "type": "Social",
+   "date": "2026-12-04",
+   "time": "20:00",
+   "end": "23:45",
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
+   "city": "Belgrade",
+   "country": "Serbia",
+   "venue": "You Dance",
+   "address": "Bulevar despota Stefana 68a, Belgrade",
+   "lat": 44.81689,
+   "lng": 20.4761,
+   "organizer": "Nenad Petrović and You Dance",
+   "about": "A Friday dance party with salsa, bachata and kizomba in the You Dance studio.",
+   "url": "https://www.facebook.com/events/1000592319331638/",
+   "image": "images/plesni-petak-2026-12-04.webp"
+  },
+  {
+   "id": "kandando-2027",
+   "title": "KANDANDO 2027",
+   "type": "Festival",
+   "date": "2027-02-19",
+   "time": "10:00",
+   "end": "23:55",
+   "end_date": "2027-02-21",
+   "styles": [
+    "kizomba"
+   ],
+   "city": "Belgrade",
+   "country": "Serbia",
+   "venue": "Tocoloro Dance Academy",
+   "address": "Masarikova 5, Belgrade",
+   "lat": 44.80722,
+   "lng": 20.46367,
+   "organizer": "Kandando",
+   "price": "Full pass €75 · couple pass €130",
+   "about": "The kizomba family weekend returns to Belgrade, with the instructors the community asked to see again.",
+   "url": "https://www.facebook.com/events/1804654780767235/",
+   "image": "images/kandando-2027.webp"
+  },
+  {
+   "id": "bachadays-zagreb-2027",
+   "title": "BachaDays: Alex y Emilia",
+   "type": "Workshop",
+   "date": "2027-03-06",
+   "time": "",
+   "end": "",
+   "styles": [
+    "bachata"
+   ],
+   "city": "Zagreb",
+   "country": "Croatia",
+   "venue": "Out",
+   "address": "Ilica 16, Zagreb",
+   "lat": 45.81327,
+   "lng": 15.97353,
+   "organizer": "LaTina Dance Studio",
+   "price": "Early bird until 2 Jan: masterclass + gala party €45 (€40 for LaTina members)",
+   "about": "A two-hour bachata masterclass with Alex (Spain) and Emilia (Lithuania), then the BachaDays Gala Party from 22:00 to 04:00. Places are limited and registration is required."
   }
  ]
 }
