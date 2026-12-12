@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-12",
  "sample": false,
  "source": "Bachata Serbia Facebook group",
  "events": [
@@ -711,6 +711,90 @@
    "organizer": "LaTina Dance Studio",
    "price": "Early bird until 2 Jan: masterclass + gala party €45 (€40 for LaTina members)",
    "about": "A two-hour bachata masterclass with Alex (Spain) and Emilia (Lithuania), then the BachaDays Gala Party from 22:00 to 04:00. Places are limited and registration is required."
+  },
+  {
+   "id": "latina-christmas-2026",
+   "title": "LaTina Christmas Bachata Party",
+   "type": "Party",
+   "date": "2026-12-23",
+   "time": "20:00",
+   "end": "00:30",
+   "styles": [
+    "bachata"
+   ],
+   "venue": "Bunker",
+   "address": "Ilica 16, Zagreb",
+   "lat": 45.81327,
+   "lng": 15.97353,
+   "city": "Zagreb",
+   "country": "Croatia",
+   "organizer": "LaTina Dance Studio",
+   "about": "A pre-party bachata workshop with Ivan & LaTina from 20:00 to 21:00, then the Christmas party with DJ adHITS until 00:30.",
+   "price": "€5 before 21:00, €7 after (at the door)",
+   "url": "https://www.facebook.com/events/2191655078143413/"
+  },
+  {
+   "id": "lisabon-2026-12-11",
+   "title": "Lisabon Latino Night",
+   "type": "Party",
+   "date": "2026-12-11",
+   "time": "20:00",
+   "end": "01:00",
+   "styles": [
+    "bachata",
+    "salsa",
+    "kizomba"
+   ],
+   "venue": "Lisabon",
+   "address": "Trg Nikole Pašića, Belgrade",
+   "lat": 44.81263,
+   "lng": 20.46268,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Varijanta",
+   "about": "A free bachata workshop at 20:00 (included with a ticket), then the party with DJ Lena.",
+   "price": "600 RSD",
+   "url": "https://www.facebook.com/events/1161688816406083/"
+  },
+  {
+   "id": "sensual-party-2026-12-09",
+   "title": "Sensual Party",
+   "type": "Party",
+   "date": "2026-12-09",
+   "time": "22:00",
+   "end": "01:00",
+   "styles": [
+    "sensual"
+   ],
+   "venue": "Bulevar despota Stefana 68b",
+   "address": "Bulevar despota Stefana 68b, Belgrade",
+   "lat": 44.81689,
+   "lng": 20.4761,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "In Motion",
+   "url": "https://www.facebook.com/events/2100504673960881/"
+  },
+  {
+   "id": "big-sensual-2026-12-05",
+   "title": "Big Sensual Party: Winter season",
+   "type": "Party",
+   "date": "2026-12-05",
+   "time": "21:00",
+   "end": "00:30",
+   "styles": [
+    "bachata",
+    "kizomba",
+    "salsa"
+   ],
+   "venue": "Kneza Miloša 82",
+   "address": "Kneza Miloša 82, Belgrade",
+   "lat": 44.80087,
+   "lng": 20.45387,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "In Motion",
+   "url": "https://www.facebook.com/events/1820588325867225/"
   }
  ]
 }
