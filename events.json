@@ -731,7 +731,8 @@
    "organizer": "LaTina Dance Studio",
    "about": "A pre-party bachata workshop with Ivan & LaTina from 20:00 to 21:00, then the Christmas party with DJ adHITS until 00:30.",
    "price": "€5 before 21:00, €7 after (at the door)",
-   "url": "https://www.facebook.com/events/2191655078143413/"
+   "url": "https://www.facebook.com/events/2191655078143413/",
+   "image": "images/latina-christmas-2026.webp"
   },
   {
    "id": "lisabon-2026-12-11",
@@ -754,7 +755,8 @@
    "organizer": "Varijanta",
    "about": "A free bachata workshop at 20:00 (included with a ticket), then the party with DJ Lena.",
    "price": "600 RSD",
-   "url": "https://www.facebook.com/events/1161688816406083/"
+   "url": "https://www.facebook.com/events/1161688816406083/",
+   "image": "images/lisabon-2026-12-11.webp"
   },
   {
    "id": "sensual-party-2026-12-09",
@@ -773,7 +775,9 @@
    "city": "Belgrade",
    "country": "Serbia",
    "organizer": "In Motion",
-   "url": "https://www.facebook.com/events/2100504673960881/"
+   "url": "https://www.facebook.com/events/2100504673960881/",
+   "image": "images/sensual-party-2026-12-09.webp",
+   "price": "400 RSD"
   },
   {
    "id": "big-sensual-2026-12-05",
@@ -794,7 +798,9 @@
    "city": "Belgrade",
    "country": "Serbia",
    "organizer": "In Motion",
-   "url": "https://www.facebook.com/events/1820588325867225/"
+   "url": "https://www.facebook.com/events/1820588325867225/",
+   "image": "images/big-sensual-2026-12-05.webp",
+   "price": "600 RSD"
   }
  ]
 }
