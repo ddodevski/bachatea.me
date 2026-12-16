@@ -851,6 +851,126 @@
    "price": "500 RSD",
    "url": "https://www.facebook.com/events/1175889395116886/",
    "image": "images/salsadrom-2026-12-18.webp"
+  },
+  {
+   "id": "plesni-cetvrtak-7",
+   "title": "Plesni četvrtak #7 (humanitarni)",
+   "type": "Social",
+   "date": "2026-12-17",
+   "time": "22:00",
+   "end": "01:00",
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
+   "venue": "Bulevar despota Stefana 68",
+   "address": "Bulevar despota Stefana 68a, Belgrade",
+   "lat": 44.81689,
+   "lng": 20.4761,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Nenad Petrović",
+   "about": "A charity edition of the Thursday social with DJ Šoneu: all ticket money goes to the people of Barič. No bar, so bring your own drinks.",
+   "price": "300 RSD",
+   "url": "https://www.facebook.com/events/1680428053857670/",
+   "image": "images/plesni-cetvrtak-7.webp"
+  },
+  {
+   "id": "humanitarno-natalija-2026-12-20",
+   "title": "Humanitarno plesno veče",
+   "type": "Social",
+   "date": "2026-12-20",
+   "time": "20:00",
+   "end": "23:00",
+   "styles": [
+    "latino"
+   ],
+   "venue": "Plesni studio Natalija i Ivica",
+   "address": "Kneza Miloša 82, Belgrade",
+   "lat": 44.80087,
+   "lng": 20.45387,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Plesni studio Natalija i Ivica",
+   "about": "A latin dance evening for Barič: entry is a voluntary donation and all money goes to the victims and their families.",
+   "price": "Voluntary donation",
+   "url": "https://www.facebook.com/events/1223753176641680/",
+   "image": "images/humanitarno-natalija-2026-12-20.webp"
+  },
+  {
+   "id": "novogodisnje-natalija-2026-12-25",
+   "title": "Veliko novogodišnje plesno veče",
+   "type": "Party",
+   "date": "2026-12-25",
+   "time": "20:00",
+   "end": "00:00",
+   "styles": [
+    "bachata",
+    "salsa",
+    "kizomba",
+    "latino",
+    "ballroom"
+   ],
+   "venue": "Plesni studio Natalija i Ivica",
+   "address": "Kneza Miloša 82, Belgrade",
+   "lat": 44.80087,
+   "lng": 20.45387,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Plesni studio Natalija i Ivica",
+   "about": "A festive New Year evening of latin, ballroom and sensual dances, from waltz to bachata, salsa and kizomba, with shows and decorations. Table seats are limited, so book ahead.",
+   "price": "1000 RSD with one drink",
+   "url": "https://www.facebook.com/events/1807498060519531/",
+   "image": "images/novogodisnje-natalija-2026-12-25.webp"
+  },
+  {
+   "id": "midnight-glam-2026-12-30",
+   "title": "Bachata & salsa night: Midnight glam edition",
+   "type": "Party",
+   "date": "2026-12-30",
+   "time": "20:30",
+   "end": "00:00",
+   "styles": [
+    "bachata",
+    "salsa"
+   ],
+   "venue": "Dorćol Platz",
+   "address": "Dobračina 59b, Belgrade",
+   "lat": 44.82158,
+   "lng": 20.46423,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Timbao škola plesa and Katarina Stevanović",
+   "about": "The last big dance night of 2026. Optional dress code: black, burgundy and sparkle. DJ lineup to be announced.",
+   "price": "600 RSD",
+   "url": "https://www.facebook.com/events/2209001043827123/",
+   "image": "images/midnight-glam-2026-12-30.webp"
+  },
+  {
+   "id": "docek-sokolski-2026-12-31",
+   "title": "Plesni doček Nove 2027. godine",
+   "type": "Party",
+   "date": "2026-12-31",
+   "time": "20:00",
+   "end": "01:30",
+   "styles": [
+    "salsa",
+    "bachata",
+    "latino",
+    "ballroom"
+   ],
+   "venue": "Gradski centar Stari DIF, svečana sala",
+   "address": "Deligradska 27, Belgrade",
+   "lat": 44.80316,
+   "lng": 20.46628,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Sokolski centar, Dance Foto AcA and Aleksandar-Aca Aničić",
+   "about": "A dancing New Year's Eve with DJ Aca: ballroom, latin (salsa and bachata among them) and popular hits, a welcome drink and champagne at midnight. Bring your own food for the table. Open to everyone.",
+   "price": "3000 RSD until 20 Dec, then 3600 RSD",
+   "url": "https://www.facebook.com/events/1889653332196073/",
+   "image": "images/docek-sokolski-2026-12-31.webp"
   }
  ]
 }
