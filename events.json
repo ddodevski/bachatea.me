@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-16",
  "sample": false,
  "source": "Bachata Serbia Facebook group",
  "events": [
@@ -134,12 +134,16 @@
   },
   {
    "id": "resavska-ny-2026",
-   "title": "Novogodišnje veliko plesno veče",
+   "title": "Humanitarno veliko plesno veče",
    "type": "Party",
    "date": "2026-12-26",
    "time": "21:00",
    "end": "00:00",
-   "styles": [],
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
    "venue": "Resavska 28",
    "address": "Resavska 28, Belgrade",
    "lat": 44.80767,
@@ -147,7 +151,7 @@
    "city": "Belgrade",
    "country": "Serbia",
    "organizer": "Velike Plesne Večeri, Tango Natural Beograd and others",
-   "about": "The New Year's edition of the big dance evening, all dances, in the great hall of Resavska 28.",
+   "about": "The big dance evening's charity edition, all dances (latin and ballroom, salsa, bachata, kizomba) in the great hall of Resavska 28, with DJs Aca, Joca, Milenko and Army. Every ticket is a donation for the people of Barič, collected for the Red Cross of Serbia.",
    "url": "https://www.facebook.com/events/2298204704057870/",
    "image": "images/resavska-ny-2026.webp",
    "price": "600 RSD"
@@ -801,6 +805,52 @@
    "url": "https://www.facebook.com/events/1820588325867225/",
    "image": "images/big-sensual-2026-12-05.webp",
    "price": "600 RSD"
+  },
+  {
+   "id": "baric-echelon-2026-12-17",
+   "title": "Beograd pleše za Barič",
+   "type": "Party",
+   "date": "2026-12-17",
+   "time": "21:00",
+   "end": "00:00",
+   "styles": [
+    "kizomba",
+    "bachata",
+    "konpa"
+   ],
+   "venue": "Night Club Echelon",
+   "address": "Terazije 13, 1st floor, Belgrade",
+   "lat": 44.81296,
+   "lng": 20.46118,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "DJ Ana Boa and Ana Vasiljković",
+   "about": "A charity party for Barič with DJ Ana Boa, who plays without a fee: all ticket income goes to the people affected.",
+   "price": "Donation from 400 RSD",
+   "url": "https://www.facebook.com/events/2257314998180386/",
+   "image": "images/baric-echelon-2026-12-17.webp"
+  },
+  {
+   "id": "salsadrom-2026-12-18",
+   "title": "Dorćolski Salsadrom",
+   "type": "Party",
+   "date": "2026-12-18",
+   "time": "20:00",
+   "end": "00:45",
+   "styles": [
+    "salsa"
+   ],
+   "venue": "Dorćol Platz",
+   "address": "Dobračina 59b, Belgrade",
+   "lat": 44.82158,
+   "lng": 20.46423,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Ritmos Del Mundo Beograd",
+   "about": "Salsa, timba, son and rumba with DJ Monte Son on Dorćol Platz's big floor. The first hour, from 20:00, is son only; the party starts at 21:00.",
+   "price": "500 RSD",
+   "url": "https://www.facebook.com/events/1175889395116886/",
+   "image": "images/salsadrom-2026-12-18.webp"
   }
  ]
 }
