@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-20",
  "sample": false,
  "source": "Bachata Serbia Facebook group",
  "events": [
@@ -176,7 +176,9 @@
    "country": "Serbia",
    "organizer": "Varijanta",
    "url": "https://www.facebook.com/events/2382033765870662/",
-   "image": "images/nyn7-2026.webp"
+   "image": "images/nyn7-2026.webp",
+   "price": "2500 RSD with two drinks (tickets in advance only)",
+   "about": "Varijanta's New Year's Eve in the big hall at Kralja Petra 7: mostly bachata, salsa and kizomba, plus some pop, rock and folk. Places are limited, and tickets must be bought in advance (at Varijanta parties or by message); none are sold at the door."
   },
   {
    "id": "bachata-luxury-2027",
