@@ -158,7 +158,7 @@
   },
   {
    "id": "nyn7-2026",
-   "title": "New Years Night 7.",
+   "title": "New Years Night 7. (cancelled)",
    "type": "Party",
    "date": "2026-12-31",
    "time": "21:00",
@@ -177,8 +177,7 @@
    "organizer": "Varijanta",
    "url": "https://www.facebook.com/events/2382033765870662/",
    "image": "images/nyn7-2026.webp",
-   "price": "2500 RSD with two drinks (tickets in advance only)",
-   "about": "Varijanta's New Year's Eve in the big hall at Kralja Petra 7: mostly bachata, salsa and kizomba, plus some pop, rock and folk. Places are limited, and tickets must be bought in advance (at Varijanta parties or by message); none are sold at the door."
+   "about": "Cancelled: Varijanta confirmed on Instagram that its New Year's Eve party won't take place."
   },
   {
    "id": "bachata-luxury-2027",
@@ -973,6 +972,52 @@
    "price": "3000 RSD until 20 Dec, then 3600 RSD",
    "url": "https://www.facebook.com/events/1889653332196073/",
    "image": "images/docek-sokolski-2026-12-31.webp"
+  },
+  {
+   "id": "nova-godina-youdance-2026-12-31",
+   "title": "Nova godina: salsa, bachata, kizomba",
+   "type": "Party",
+   "date": "2026-12-31",
+   "time": "21:00",
+   "end": "01:00",
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
+   "venue": "You Dance",
+   "address": "Bulevar despota Stefana 68a, Belgrade",
+   "lat": 44.81689,
+   "lng": 20.4761,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Nenad Petrović",
+   "about": "New Year's Eve on the dance floor with salsa, bachata and kizomba, music by DJ Šoneu. Non-dancers are welcome too. There's no bar, so bring your own drinks and something to share.",
+   "price": "1000 RSD in advance (until 31 Dec), 1200 RSD at the door",
+   "url": "https://www.facebook.com/events/1544681857598172/",
+   "image": "images/nova-godina-youdance-2026-12-31.webp"
+  },
+  {
+   "id": "milonga-coqueta-2027-01-10",
+   "title": "Božićna Milonga Coqueta + mali bazar",
+   "type": "Social",
+   "date": "2027-01-10",
+   "time": "16:00",
+   "end": "19:00",
+   "styles": [
+    "tango"
+   ],
+   "venue": "Resavska 28",
+   "address": "Resavska 28, Belgrade",
+   "lat": 44.80767,
+   "lng": 20.46524,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "Tango Natural Beograd",
+   "about": "The big Christmas edition of Milonga Coqueta, with a community bazaar of handmade gifts, art and local products. New to tango? Come to sit, listen and enjoy, with no need to dance.",
+   "price": "400 RSD (250 RSD for school members); the bazaar is free",
+   "url": "https://www.facebook.com/events/1137729969093007/",
+   "image": "images/milonga-coqueta-2027-01-10.webp"
   }
  ]
 }
