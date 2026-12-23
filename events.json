@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "sample": false,
  "source": "Bachata Serbia Facebook group",
  "events": [
@@ -1018,6 +1018,102 @@
    "price": "400 RSD (250 RSD for school members); the bazaar is free",
    "url": "https://www.facebook.com/events/1137729969093007/",
    "image": "images/milonga-coqueta-2027-01-10.webp"
+  },
+  {
+   "id": "echelon-afro-latin-2027-01-03",
+   "title": "Afro Latin Social Party: Bachata, Salsa, Kizomba, Konpa",
+   "type": "Party",
+   "date": "2027-01-03",
+   "time": "21:00",
+   "end": "00:00",
+   "styles": [
+    "bachata",
+    "salsa",
+    "kizomba",
+    "konpa"
+   ],
+   "venue": "Night Club Echelon",
+   "address": "Terazije 13, 1st floor, Belgrade",
+   "lat": 44.81296,
+   "lng": 20.46118,
+   "city": "Belgrade",
+   "country": "Serbia",
+   "organizer": "DJ Ana Boa and Ana Vasiljković",
+   "about": "The New Year celebrations carry on: a Sunday afro-latin social with DJ Ana Boa on Echelon's floor.",
+   "price": "300 RSD",
+   "url": "https://www.facebook.com/events/4459257404336025/",
+   "image": "images/echelon-afro-latin-2027-01-03.webp"
+  },
+  {
+   "id": "nha-ginga-2027",
+   "title": "Nha Ginga Weekend: 9th edition",
+   "type": "Festival",
+   "date": "2027-02-05",
+   "time": "22:30",
+   "end": "04:00",
+   "end_date": "2027-02-07",
+   "styles": [
+    "kizomba",
+    "semba"
+   ],
+   "venue": "Big Mamma Pub",
+   "address": "Horvatova 35b, Zagreb",
+   "lat": 45.7947,
+   "lng": 15.9448,
+   "city": "Zagreb",
+   "country": "Croatia",
+   "organizer": "Neva NhaGinga",
+   "about": "A kizomba weekend with two night parties (kizomba, semba, ghetto zouk, tarraxinha, konpa) and Saturday workshops with Bruno; DJs Igor, Mous and Hope's.",
+   "price": "Full pass €75 · party only €25 per night",
+   "url": "https://www.facebook.com/events/1488780906776071/",
+   "image": "images/nha-ginga-2027.webp"
+  },
+  {
+   "id": "kizomba-rafting-2027",
+   "title": "Kizomba Rafting 2027",
+   "type": "Festival",
+   "date": "2027-04-16",
+   "time": "15:00",
+   "end": "18:00",
+   "end_date": "2027-04-19",
+   "styles": [
+    "kizomba"
+   ],
+   "venue": "Rafting centar RT",
+   "address": "Rafting centar RT, Foča",
+   "lat": 43.5065,
+   "lng": 18.7789,
+   "city": "Foča",
+   "country": "Bosnia and Herzegovina",
+   "organizer": "Kizomba Rafting",
+   "about": "The first edition: urban kiz workshops and parties at a rafting camp, with a guided rafting day on the Tara River. Bungalows, full board and rafting come in one package; places are limited.",
+   "price": "Package booked with a €150 deposit, the rest paid on arrival",
+   "url": "https://www.facebook.com/events/1883441252533587/",
+   "image": "images/kizomba-rafting-2027.webp"
+  },
+  {
+   "id": "latina-istriana-2027",
+   "title": "Latina Istriana Festival: New Era (23rd edition)",
+   "type": "Festival",
+   "date": "2027-08-19",
+   "time": "17:00",
+   "end": "04:00",
+   "end_date": "2027-08-24",
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
+   "venue": "Pula",
+   "address": "Leharova 1, Pula",
+   "lat": 44.8717,
+   "lng": 13.8462,
+   "city": "Pula",
+   "country": "Croatia",
+   "organizer": "Latina Istriana",
+   "about": "Five summer days by the sea: workshops with international artists, day and night parties, seaside socials and the Croatia qualifier of the Bachata Social World Cup.",
+   "url": "https://www.facebook.com/events/1735446007690518/",
+   "image": "images/latina-istriana-2027.webp"
   }
  ]
 }
