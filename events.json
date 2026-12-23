@@ -1114,6 +1114,30 @@
    "about": "Five summer days by the sea: workshops with international artists, day and night parties, seaside socials and the Croatia qualifier of the Bachata Social World Cup.",
    "url": "https://www.facebook.com/events/1735446007690518/",
    "image": "images/latina-istriana-2027.webp"
+  },
+  {
+   "id": "plesni-petak-2026-12-25",
+   "title": "Plesni petak: salsa, bachata, kizomba",
+   "type": "Social",
+   "date": "2026-12-25",
+   "time": "20:00",
+   "end": "23:45",
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
+   "city": "Belgrade",
+   "country": "Serbia",
+   "venue": "You Dance",
+   "address": "Bulevar despota Stefana 68a, Belgrade",
+   "lat": 44.81689,
+   "lng": 20.4761,
+   "organizer": "Nenad Petrović and Paso Fuego",
+   "about": "A pre-New Year warm-up party with salsa, bachata and kizomba, music by DJ Šoneu. There's no bar, so bring your own drinks and snacks.",
+   "price": "300 RSD",
+   "url": "https://www.facebook.com/events/989289464047497/",
+   "image": "images/plesni-petak-2026-12-25.webp"
   }
  ]
 }
