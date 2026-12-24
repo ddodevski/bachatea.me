@@ -809,9 +809,10 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       if (t.length < 10) { msg.textContent = 'Write a few words first.'; return; }
       rs.disabled = true; rs.textContent = 'Sending…'; msg.textContent = '';
       try {
-        const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 12000);
-        const r = await fetch(REPORT_ENDPOINT, {signal: ac.signal, method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-          body: JSON.stringify({_subject: (reportFor ? 'bachatea.me problem: ' : 'bachatea.me suggestion: ') + t.split('\n')[0].slice(0, 90), type: reportFor ? 'Report a problem' : 'Suggest an event', event: reportFor || '(none)', _template: 'box', _captcha: 'false', message: t, from: from || '(not given)', page: location.origin + location.pathname})});
+        /* a plain form post (no JSON) needs no CORS preflight, which FormSubmit answers slowly */
+        const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 45000);
+        const r = await fetch(REPORT_ENDPOINT, {signal: ac.signal, method: 'POST', headers: {Accept: 'application/json'},
+          body: new URLSearchParams({_subject: (reportFor ? 'bachatea.me problem: ' : 'bachatea.me suggestion: ') + t.split('\n')[0].slice(0, 90), type: reportFor ? 'Report a problem' : 'Suggest an event', event: reportFor || '(none)', _template: 'box', _captcha: 'false', message: t, from: from || '(not given)', page: location.origin + location.pathname})});
         clearTimeout(tm); const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) === 'false') throw new Error(j.message || ('HTTP ' + r.status));
         rs.textContent = 'Sent'; msg.textContent = 'Thank you. We read every note.';
