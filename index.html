@@ -813,10 +813,10 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
         const r = await fetch(REPORT_ENDPOINT, {signal: ac.signal, method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
           body: JSON.stringify({_subject: (reportFor ? 'bachatea.me problem: ' : 'bachatea.me suggestion: ') + t.split('\n')[0].slice(0, 90), type: reportFor ? 'Report a problem' : 'Suggest an event', event: reportFor || '(none)', _template: 'box', _captcha: 'false', message: t, from: from || '(not given)', page: location.origin + location.pathname})});
         clearTimeout(tm); const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed');
+        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || ('HTTP ' + r.status));
         rs.textContent = 'Sent'; msg.textContent = 'Thank you. We read every note.';
         $('#reptext').readOnly = true;
-      } catch (err) { rs.disabled = false; rs.textContent = 'Send'; msg.textContent = 'It could not be sent just now. Please try again in a minute.'; }
+      } catch (err) { rs.disabled = false; rs.textContent = 'Send'; msg.textContent = 'It could not be sent just now. Please try again in a minute.' + (err && err.message && err.message !== 'failed' ? ' (' + String(err.message).slice(0, 160) + ')' : ''); }
     }
   });
 
