@@ -35,3 +35,7 @@ Append an entry to `MIXES` in `index.html`:
 | `organizer`, `price`, `about` | no | shown in the details sheet |
 
 Set `"sample": false` and `"updated": "YYYY-MM-DD"` once real data flows in.
+
+## Reports and suggestions
+
+"Report a problem" and "Suggest an event" send the note quietly through FormSubmit (AJAX) to the site's events inbox. `REPORT_ENDPOINT` in `index.html` holds the FormSubmit alias, so the address isn't in the page. Nothing is posted to the group.
