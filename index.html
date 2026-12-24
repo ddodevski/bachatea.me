@@ -123,6 +123,18 @@ input[type=range]{accent-color:var(--pink);width:120px}
 .mini.hot:hover{background:var(--mango);border-color:var(--mango);color:#1d0714}
 .empty{color:var(--soft);padding:20px 0}
 .sample{font-size:13px;color:var(--soft);margin-top:16px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(64px,1fr));gap:8px;margin:0 0 20px;overflow-x:auto;padding-bottom:2px}
+.wd{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:14px;padding:8px 6px 9px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.wd small{font-size:12px;color:var(--soft);font-weight:600}
+.wd b{font-family:var(--serif);font-weight:400;font-size:24px}
+.wd span{font-size:12px;color:var(--pink);font-weight:600}
+.wd.none span{color:var(--soft);font-weight:400}
+.wd:hover{border-color:var(--mango)}
+.wd.sel{background:var(--pink);border-color:var(--pink);color:#1d0714}
+.wd.sel small,.wd.sel span{color:#1d0714}
+.suggest{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.rep label{display:block;font-size:14px;color:var(--soft);margin:12px 0 6px}
+.rep textarea{width:100%;min-height:150px;background:var(--bg2);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:12px;font:inherit;font-size:15px;resize:vertical}
 #map{height:min(70vh,560px);border-radius:18px;border:1px solid var(--rule);overflow:hidden;background:var(--panel)}
 #map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
 .pin{width:18px;height:18px;border-radius:50%;background:var(--pink);border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,77,125,.35)}
@@ -268,6 +280,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     <div class="fwrap"><div class="filters" id="filters"></div><div class="filters" id="sfilters"></div></div>
     <div class="seg" role="tablist" aria-label="View"><button type="button" class="on" data-view="list" role="tab" aria-selected="true">List</button><button type="button" data-view="map" role="tab" aria-selected="false">Map</button></div>
   </div>
+  <div class="week" id="week" role="group" aria-label="The next seven days"></div>
   <div id="listview" class="evlayout">
     <div class="month">
       <div class="mhead"><button type="button" id="prev" aria-label="Previous month">‹</button><h3 id="mlabel"></h3><button type="button" id="next" aria-label="Next month">›</button></div>
@@ -277,6 +290,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
   <div id="mapview" hidden><div id="map"><div class="mapnote">Loading the map…</div></div></div>
   <p class="sample" id="evnote"></p>
+  <div class="suggest"><button class="mini" type="button" data-suggest>Suggest an event</button><span class="meta">Missing a night, or found a mistake? Tell us.</span></div>
 </div></section>
 
 <section class="band past" id="past"><div class="wrap">
@@ -633,6 +647,11 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   let EV = [], view = new Date(today.getFullYear(), today.getMonth(), 1), sel = null, place = 'All', dstyle = 'All', map = null;
 
   const PLACES = ['All', 'Belgrade', 'Novi Sad', 'Rest of Serbia', 'Region'];
+  /* approximate dinar to euro rate, for a rough idea of the price only */
+  const RSD_PER_EUR = 117.2;
+  /* where "Report a problem" and "Suggest an event" go: an email address, plus the group */
+  const CONTACT_EMAIL = '';
+  const GROUP_URL = 'https://www.facebook.com/share/g/1V5zUwfTvk/';
   const STYLES2 = ['All', 'bachata', 'sensual', 'salsa', 'kizomba'];
   const placeOf = (e) => (e.country && e.country !== 'Serbia' ? 'Region' : e.city === 'Belgrade' ? 'Belgrade' : e.city === 'Novi Sad' ? 'Novi Sad' : 'Rest of Serbia');
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -678,8 +697,13 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) + '&dates=' + dates +
       '&ctz=Europe/Belgrade&location=' + encodeURIComponent([e.venue, e.address, e.city, e.country].filter(Boolean).join(', ')) + (safeUrl(e.url) ? '&details=' + encodeURIComponent(e.url) : '');
   };
+  const eur = (p) => { const m = String(p || '').match(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?:RSD|din)/i); if (!m) return '';
+    const v = parseInt(m[1].replace(/[.,]/g, ''), 10) / RSD_PER_EUR; if (!v) return '';
+    return ` (about €${v < 10 ? (Math.round(v * 2) / 2).toString() : Math.round(v)})`; };
+  const shortPrice = (e) => (e.price && String(e.price).length <= 24 ? ` · ${esc(e.price)}` : '');
+  const urlLabel = (u) => (/facebook\.com/.test(u) ? 'Event on Facebook' : /instagram\.com/.test(u) ? 'Post on Instagram' : 'Festival website');
   const card = (e) => `<article class="evc" data-id="${esc(e.id)}">${poster(e)}
-      <div class="evb"><h3>${esc(e.title)}</h3><div class="meta">${timeText(e)}</div><div class="meta">${where(e)}</div>${tags(e)}
+      <div class="evb"><h3>${esc(e.title)}</h3><div class="meta">${timeText(e)}${shortPrice(e)}</div><div class="meta">${where(e)}</div>${tags(e)}
       <div class="acts"><button class="mini" type="button" data-open="${esc(e.id)}">Details</button><a class="mini" href="${dirs(e)}">Directions</a></div></div></article>`;
 
   const renderFilters = () => {
@@ -699,6 +723,11 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       h += `<button type="button" class="day ${has ? 'has' : ''} ${k === todayIso ? 'today' : ''} ${k === sel ? 'sel' : ''} ${k < todayIso ? 'out' : ''}" data-d="${k}" aria-label="${d} ${MON[view.getMonth()]}${has ? ', has events' : ''}">${d}</button>`; }
     $('#grid').innerHTML = h;
   };
+  const renderWeek = () => { const up = upcoming(); let h = '';
+    for (let i = 0; i < 7; i++) { const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i), k = iso(d), n = up.filter((e) => covers(e, k)).length;
+      h += `<button type="button" class="wd ${n ? '' : 'none'} ${k === sel ? 'sel' : ''}" data-wd="${k}" aria-pressed="${k === sel}" aria-label="${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}, ${n ? n + (n === 1 ? ' event' : ' events') : 'nothing yet'}">
+        <small>${i === 0 ? 'Today' : DOW[d.getDay()].slice(0, 3)}</small><b>${d.getDate()}</b><span>${n ? n + (n === 1 ? ' event' : ' events') : '–'}</span></button>`; }
+    $('#week').innerHTML = h; };
   const renderList = () => {
     let items = upcoming(); if (sel) items = items.filter((e) => covers(e, sel));
     const head = sel ? `<p class="meta" style="margin-bottom:12px">${DOW[dd(sel).getDay()]} ${+sel.slice(8)} ${MON[+sel.slice(5, 7) - 1]} · <a href="#events" id="clear">show all</a></p>` : '';
@@ -713,7 +742,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       (p.length > 6 ? `<button class="mini more" type="button" id="pastmore">${pastAll ? 'Show fewer' : `Show all ${p.length}`}</button>` : '');
     const b = $('#pastmore'); if (b) b.addEventListener('click', () => { pastAll = !pastAll; renderPast(); });
   };
-  const renderAll = () => { renderFilters(); renderFeature(); renderGrid(); renderList(); renderPast(); if (map) drawPins(); };
+  const renderAll = () => { renderFilters(); renderFeature(); renderWeek(); renderGrid(); renderList(); renderPast(); if (map) drawPins(); };
 
   /* a poster link that has died falls back to the generated art */
   document.addEventListener('error', (ev) => { const im = ev.target;
@@ -727,12 +756,26 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <span class="soon ${when(e) === 'Happening now' ? 'live' : ''}">${ended ? 'Ended' : when(e)}</span><h3>${esc(e.title)}</h3>${tags(e)}${e.about ? `<p style="margin-top:10px">${esc(e.about)}</p>` : ''}
       <dl class="facts"><dt>When</dt><dd>${timeText(e, true)}</dd>
       <dt>Where</dt><dd>${where(e)}${e.address && e.address !== e.city && e.address !== [e.venue, e.city].filter(Boolean).join(', ') ? `<br><span class="meta">${esc(e.address)}</span>` : ''}</dd>
-      ${e.organizer ? `<dt>Hosted by</dt><dd>${esc(e.organizer)}</dd>` : ''}${e.price ? `<dt>Entry</dt><dd>${esc(e.price)}</dd>` : ''}</dl>
+      ${e.organizer ? `<dt>Hosted by</dt><dd>${esc(e.organizer)}</dd>` : ''}${e.price ? `<dt>Entry</dt><dd>${esc(e.price)}${eur(e.price)}</dd>` : ''}</dl>
       <div class="acts">${ended ? '' : `<a class="mini hot" href="${dirs(e)}">Directions</a><a class="mini" href="${gcal(e)}">Add to calendar</a>`}
-      ${safeUrl(e.url) ? `<a class="mini ${ended ? 'hot' : ''}" href="${esc(e.url)}">${/facebook\.com/.test(e.url) ? 'Event on Facebook' : 'Festival website'}</a>` : ''}<button class="mini" type="button" data-share="${esc(e.id)}">Share</button>
-      ${!ended && isFinite(e.lat) ? `<button class="mini" type="button" data-onmap="${esc(e.id)}">Show on map</button>` : ''}</div></div>`;
+      ${safeUrl(e.url) ? `<a class="mini ${ended ? 'hot' : ''}" href="${esc(e.url)}">${urlLabel(e.url)}</a>` : ''}<button class="mini" type="button" data-share="${esc(e.id)}">Share</button>
+      ${!ended && isFinite(e.lat) ? `<button class="mini" type="button" data-onmap="${esc(e.id)}">Show on map</button>` : ''}<button class="mini" type="button" data-report="${esc(e.id)}">Report a problem</button></div></div>`;
     try { dlg.showModal(); } catch (err) { dlg.setAttribute('open', ''); }
     try { history.replaceState(null, '', '#ev-' + e.id); } catch (err) {}
+  };
+  /* report a problem with an event, or suggest one: an editable note sent by email or posted in the group */
+  const openReport = (e) => { const link = location.href.split('#')[0] + (e ? '#ev-' + e.id : '');
+    const text = e ? `Problem with "${e.title}" (${timeText(e, true).replace(/&[^;]+;/g, '')}, ${[e.venue, e.city].filter(Boolean).join(', ')})\n${link}\n\nWhat's wrong: `
+      : 'New event for bachatea.me\n\nName:\nDate and time:\nPlace:\nStyles:\nEntry:\nLink to the post or event:\n';
+    dlg.innerHTML = `<button class="x" type="button" aria-label="Close" data-close>×</button><div class="db rep">
+      <h3>${e ? 'Report a problem' : 'Suggest an event'}</h3>
+      <p class="meta">${e ? 'A wrong time, a new place, a cancelled night: tell us what changed.' : 'Fill in what you know. A link to the organizer\'s post helps most.'}</p>
+      <label for="reptext">Your note</label><textarea id="reptext">${esc(text)}</textarea>
+      <div class="acts">${CONTACT_EMAIL ? `<button class="mini hot" type="button" data-repmail>Send by email</button>` : ''}
+      <button class="mini ${CONTACT_EMAIL ? '' : 'hot'}" type="button" data-repgroup>Copy and open the group</button></div>
+      <p class="meta" id="repmsg" style="margin-top:8px"></p></div>`;
+    try { if (!dlg.open) dlg.showModal(); } catch (err) { dlg.setAttribute('open', ''); }
+    const ta = $('#reptext'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   };
   const closeDlg = () => { dlg.close ? dlg.close() : dlg.removeAttribute('open'); try { history.replaceState(null, '', '#events'); } catch (err) {} };
   dlg.addEventListener('click', async (ev) => {
@@ -742,6 +785,12 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       try { if (navigator.share) await navigator.share({title: e.title, text: `${e.title} · ${where(e)}`, url: link}); else { await navigator.clipboard.writeText(link); sh.textContent = 'Link copied'; } }
       catch (err) { sh.textContent = 'Copy failed'; } }
     const om = ev.target.closest('[data-onmap]'); if (om) { closeDlg(); setView('map', om.dataset.onmap); $('#events').scrollIntoView(); }
+    const rp = ev.target.closest('[data-report]'); if (rp) openReport(EV.find((x) => String(x.id) === rp.dataset.report));
+    if (ev.target.closest('[data-repmail]')) { const t = $('#reptext').value, subj = t.split('\n')[0].slice(0, 120);
+      location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(t); }
+    if (ev.target.closest('[data-repgroup]')) { const t = $('#reptext').value;
+      try { await navigator.clipboard.writeText(t); $('#repmsg').textContent = 'Copied. Paste it in a post in the group.'; } catch (err) { $('#repmsg').textContent = 'Copy the note above, then post it in the group.'; }
+      window.open(GROUP_URL, '_blank', 'noopener'); }
   });
 
   /* map view: Leaflet and OpenStreetMap, loaded only when asked for */
@@ -774,7 +823,10 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 
   document.addEventListener('click', (ev) => { const o = ev.target.closest('[data-open]'); if (o) { ev.preventDefault(); openEvent(o.dataset.open); return; }
     const c = ev.target.closest('.evc, .feature'); if (c && !ev.target.closest('a, button')) openEvent(c.dataset.id); });
-  $('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; sel = sel === b.dataset.d ? null : b.dataset.d; renderGrid(); renderList(); });
+  $('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; sel = sel === b.dataset.d ? null : b.dataset.d; renderWeek(); renderGrid(); renderList(); });
+  $('#week').addEventListener('click', (e) => { const b = e.target.closest('[data-wd]'); if (!b) return; sel = sel === b.dataset.wd ? null : b.dataset.wd;
+    if (sel) view = new Date(dd(sel).getFullYear(), dd(sel).getMonth(), 1); renderWeek(); renderGrid(); renderList(); });
+  document.querySelector('[data-suggest]').addEventListener('click', () => openReport(null));
   $('#filters').addEventListener('click', (e) => { const b = e.target.closest('[data-place]'); if (!b) return; place = b.dataset.place; sel = null; renderAll(); });
   $('#sfilters').addEventListener('click', (e) => { const b = e.target.closest('[data-st]'); if (!b) return; dstyle = b.dataset.st; sel = null; renderAll(); });
   document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
@@ -786,7 +838,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
     const up = EV.find((e) => lastDay(e) >= todayIso); if (up) view = new Date(day(up).getFullYear(), day(up).getMonth(), 1);
     const u = data.updated ? dd(data.updated) : null;
-    $('#evnote').textContent = data.sample ? 'Sample events for the preview.' : (u ? `Updated ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()} from the Bachata Serbia group. Times and places can change, so check the event page before you go.` : '');
+    $('#evnote').textContent = data.sample ? 'Sample events for the preview.' : (u ? `Updated ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()} from the Bachata Serbia group and organizers' own posts. Times and places can change, so check the event page before you go.` : '');
     renderAll();
     const m = location.hash.match(/^#ev-(.+)$/); if (m) openEvent(decodeURIComponent(m[1]));
   }).catch(() => { $('#list').innerHTML = '<div class="empty">Events could not load right now.</div>'; renderGrid(); });

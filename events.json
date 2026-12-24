@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "sample": false,
  "source": "Bachata Serbia Facebook group",
  "events": [
@@ -1138,6 +1138,214 @@
    "price": "300 RSD",
    "url": "https://www.facebook.com/events/989289464047497/",
    "image": "images/plesni-petak-2026-12-25.webp"
+  },
+  {
+   "id": "havana-vibes-94-2026-12-24",
+   "title": "Sensual & Salsa Vibes Party No. 94",
+   "type": "Social",
+   "date": "2026-12-24",
+   "time": "20:00",
+   "end": "23:00",
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
+   "city": "Novi Sad",
+   "country": "Serbia",
+   "venue": "Havana Cocktail Bar",
+   "address": "Mite Ružića 2, Novi Sad",
+   "lat": 45.25646,
+   "lng": 19.84569,
+   "organizer": "Sensual & Salsa Vibes",
+   "price": "Free",
+   "about": "The weekly Thursday social in Havana bar, with salsa, bachata and kizomba and DJ Veljko. Gin tonic and Cuba libre are 400 RSD tonight.",
+   "url": "https://www.instagram.com/p/DhN-gZZIkuf/",
+   "image": "images/havana-vibes-94-2026-12-24.webp"
+  },
+  {
+   "id": "allegro-sensual-2026-12-25",
+   "title": "Grande Allegro Sensual Party: for Barič",
+   "type": "Party",
+   "date": "2026-12-25",
+   "time": "22:15",
+   "end": "",
+   "styles": [
+    "sensual",
+    "bachata",
+    "kizomba"
+   ],
+   "city": "Novi Sad",
+   "country": "Serbia",
+   "venue": "Allegro Dance Center",
+   "address": "Trg Marije Trandafil 14, Novi Sad",
+   "lat": 45.25987,
+   "lng": 19.84397,
+   "organizer": "Allegro Plesna Škola",
+   "price": "400 RSD",
+   "about": "Allegro's last party of the year, bachata and kizomba with DJ Alex. It's a charity night: all the ticket money goes to the people of Barič, and there's a donation box at the door.",
+   "url": "https://www.instagram.com/p/DhQDnvDNjHs/",
+   "image": "images/allegro-sensual-2026-12-25.webp"
+  },
+  {
+   "id": "cubano-latin-2026-12-25",
+   "title": "Latin Party at Cubano",
+   "type": "Social",
+   "date": "2026-12-25",
+   "time": "21:30",
+   "end": "",
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
+   "city": "Novi Sad",
+   "country": "Serbia",
+   "venue": "Cubano Cafe",
+   "address": "Bulevar oslobođenja 86a, Novi Sad",
+   "lat": 45.24894,
+   "lng": 19.83829,
+   "organizer": "Cubano Cafe",
+   "about": "Friday latin night at Cubano Cafe with salsa, bachata and kizomba, and tequila on offer at the bar.",
+   "url": "https://www.instagram.com/p/DhQctXJNfC0/",
+   "image": "images/cubano-latin-2026-12-25.webp"
+  },
+  {
+   "id": "faith-proba-2026-12-26",
+   "title": "Generalna proba za Novu godinu",
+   "type": "Party",
+   "date": "2026-12-26",
+   "time": "21:00",
+   "end": "01:00",
+   "styles": [
+    "sensual",
+    "bachata",
+    "kizomba"
+   ],
+   "city": "Novi Sad",
+   "country": "Serbia",
+   "venue": "Faith Connect Dance Academy",
+   "address": "Filipa Višnjića 5, Novi Sad",
+   "lat": 45.26277,
+   "lng": 19.85145,
+   "organizer": "Faith Connect Dance Academy (Reconnect by Faith)",
+   "price": "400 RSD",
+   "about": "A New Year's Eve rehearsal: bachata and kizomba from 21:00 with DJs Moon, Faith and Edinjo, a party music break around midnight with a countdown and a toast, then more bachata and kizomba until 1.",
+   "url": "https://www.instagram.com/p/DhDpYeYNk1g/",
+   "image": "images/faith-proba-2026-12-26.webp"
+  },
+  {
+   "id": "cubano-docek-2026-12-31",
+   "title": "Novogodišnja dnevna žurka",
+   "type": "Party",
+   "date": "2026-12-31",
+   "time": "14:00",
+   "end": "20:00",
+   "styles": [
+    "salsa",
+    "bachata"
+   ],
+   "city": "Novi Sad",
+   "country": "Serbia",
+   "venue": "Cubano Cafe",
+   "address": "Bulevar oslobođenja 86a, Novi Sad",
+   "lat": 45.24894,
+   "lng": 19.83829,
+   "organizer": "Cubano Cafe",
+   "price": "Free",
+   "about": "Cubano's daytime New Year's party with DJ Goran, from 2 to 8 pm, so there's still time for your own countdown.",
+   "url": "https://www.instagram.com/p/DhDReFTtdSX/"
+  },
+  {
+   "id": "cubanero-2027",
+   "title": "Cubanero Salsa Festival: 20th anniversary",
+   "type": "Festival",
+   "date": "2027-05-06",
+   "end_date": "2027-05-09",
+   "time": "22:00",
+   "end": "04:00",
+   "styles": [
+    "salsa",
+    "bachata",
+    "kizomba"
+   ],
+   "city": "Novi Sad",
+   "country": "Serbia",
+   "venue": "Allegro Dance Center",
+   "address": "Trg Marije Trandafil 14, Novi Sad",
+   "lat": 45.25987,
+   "lng": 19.84397,
+   "organizer": "Cubanero Salsa Festival",
+   "about": "The Afro-Cuban festival turns 20 with a big reunion: artists, DJs, gala and daytime parties, and Cuban salsa, bachata and kizomba floors. Registration opens soon.",
+   "url": "https://www.facebook.com/events/1953809181943239/",
+   "image": "images/cubanero-2027.webp"
+  },
+  {
+   "id": "kizombada-2026-12-25",
+   "title": "Prednovogodišnja Kizombada: for Barič",
+   "type": "Party",
+   "date": "2026-12-25",
+   "time": "22:00",
+   "end": "02:00",
+   "styles": [
+    "kizomba",
+    "konpa"
+   ],
+   "city": "Belgrade",
+   "country": "Serbia",
+   "venue": "Tocoloro Dance Academy",
+   "address": "Masarikova 5, Belgrade",
+   "lat": 44.80722,
+   "lng": 20.46367,
+   "organizer": "Kizombada Belgrade",
+   "price": "500 RSD, one drink included",
+   "about": "A charity Kizombada: all the ticket money goes to the people of Barič, and there's a donation box too. It starts with a konpa class from 22:00 to 22:30, then social dancing. Festive outfits welcome.",
+   "url": "https://www.instagram.com/p/DhNIFDROjvX/",
+   "image": "images/kizombada-2026-12-25.webp"
+  },
+  {
+   "id": "salsa-jagodina-2026-12-25",
+   "title": "Novogodišnja salsa žurka",
+   "type": "Party",
+   "date": "2026-12-25",
+   "time": "21:00",
+   "end": "",
+   "styles": [
+    "salsa"
+   ],
+   "city": "Jagodina",
+   "country": "Serbia",
+   "venue": "Kulturni centar Jagodina",
+   "address": "Kneginje Milice 25, Jagodina",
+   "lat": 43.97758,
+   "lng": 21.2621,
+   "organizer": "Salsa Cubana Jagodina and Kulturni centar Jagodina",
+   "about": "A New Year's party to Cuban salsa in the Svetozar Marković culture centre, for dancers who know every turn and for first-timers too. Bring friends.",
+   "url": "https://www.instagram.com/p/DhNQ_C9gQBJ/",
+   "image": "images/salsa-jagodina-2026-12-25.webp"
+  },
+  {
+   "id": "elevation-2027",
+   "title": "Elevation Belgrade Bachata Congress",
+   "type": "Festival",
+   "date": "2027-01-22",
+   "end_date": "2027-01-24",
+   "time": "",
+   "end": "",
+   "styles": [
+    "bachata"
+   ],
+   "city": "Belgrade",
+   "country": "Serbia",
+   "venue": "Dom omladine Beograda",
+   "address": "Makedonska 22, Belgrade",
+   "lat": 44.81548,
+   "lng": 20.46269,
+   "organizer": "Elevation team: Osman & Jovana, Mijat & Milica",
+   "price": "Full pass €139 (€149 in January)",
+   "about": "The second Elevation: a bachata weekend at Dom omladine in the centre of Belgrade, with workshops, daytime socials and night parties, and a home crowd on the floor.",
+   "url": "https://www.goandance.com/en/event/9887/elevation-belgrade-bachata-congress-2027",
+   "image": "images/elevation-2027.webp"
   }
  ]
 }

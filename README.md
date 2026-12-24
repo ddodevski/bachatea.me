@@ -31,7 +31,7 @@ Append an entry to `MIXES` in `index.html`:
 | `city`, `venue`, `address` | city | |
 | `lat`, `lng` | no | puts a pin on the map and gives exact directions |
 | `image` | no | poster URL; without one, poster art is generated |
-| `url` | no | Facebook event or post link |
+| `url` | no | Facebook event, Instagram post or festival page; the button label follows the site |
 | `organizer`, `price`, `about` | no | shown in the details sheet |
 
 Set `"sample": false` and `"updated": "YYYY-MM-DD"` once real data flows in.
