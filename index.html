@@ -772,19 +772,38 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     try { if (!dlg.open) dlg.showModal(); } catch (err) { dlg.setAttribute('open', ''); }
     const ta = $('#reptext'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   };
+  /* copying works differently across phones and in-app browsers: try the clipboard briefly, then the old way */
+  const copyText = async (t) => {
+    try { if (navigator.clipboard && window.isSecureContext) {
+      const ok = await Promise.race([navigator.clipboard.writeText(t).then(() => true), new Promise((r) => setTimeout(() => r(false), 1200))]); if (ok) return true; } } catch (err) {}
+    try { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      (dlg.open ? dlg : document.body).appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (err) { return false; }
+  };
+  /* share an event: the phone's share sheet where there is one, otherwise copy the link; if both fail, show the link to copy by hand */
+  const shareEvent = async (btn, e) => { if (!e) return;
+    const link = location.origin + location.pathname + '#ev-' + e.id, text = `${e.title} · ${[e.venue !== e.city ? e.venue : '', e.city].filter(Boolean).join(', ')}`;
+    if (navigator.share) {
+      try { await navigator.share({title: e.title, text, url: link}); return; }
+      catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    if (await copyText(link)) { btn.textContent = 'Link copied'; setTimeout(() => { btn.textContent = 'Share'; }, 2500); return; }
+    const acts = btn.closest('.acts'); let box = acts.querySelector('.sharebox');
+    if (!box) { box = document.createElement('input'); box.className = 'sharebox'; box.readOnly = true; box.setAttribute('aria-label', 'Link to this event');
+      box.style.cssText = 'width:100%;margin-top:6px;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--rule);background:var(--bg2);color:var(--ink);font:inherit;font-size:14px';
+      acts.appendChild(box); }
+    box.value = link; box.focus(); box.select(); btn.textContent = 'Copy the link below';
+  };
   const closeDlg = () => { dlg.close ? dlg.close() : dlg.removeAttribute('open'); try { history.replaceState(null, '', '#events'); } catch (err) {} };
   dlg.addEventListener('click', async (ev) => {
     if (ev.target === dlg || ev.target.closest('[data-close]')) return closeDlg();
     const sh = ev.target.closest('[data-share]');
-    if (sh) { const e = EV.find((x) => String(x.id) === sh.dataset.share), link = location.href.split('#')[0] + '#ev-' + e.id;
-      try { if (navigator.share) await navigator.share({title: e.title, text: `${e.title} · ${where(e)}`, url: link}); else { await navigator.clipboard.writeText(link); sh.textContent = 'Link copied'; } }
-      catch (err) { sh.textContent = 'Copy failed'; } }
+    if (sh) shareEvent(sh, EV.find((x) => String(x.id) === sh.dataset.share));
     const om = ev.target.closest('[data-onmap]'); if (om) { closeDlg(); setView('map', om.dataset.onmap); $('#events').scrollIntoView(); }
     const rp = ev.target.closest('[data-report]'); if (rp) openReport(EV.find((x) => String(x.id) === rp.dataset.report));
     if (ev.target.closest('[data-repmail]')) { const t = $('#reptext').value, subj = t.split('\n')[0].slice(0, 120);
       location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(t); }
     if (ev.target.closest('[data-repgroup]')) { const t = $('#reptext').value;
-      try { await navigator.clipboard.writeText(t); $('#repmsg').textContent = 'Copied. Paste it in a post in the group.'; } catch (err) { $('#repmsg').textContent = 'Copy the note above, then post it in the group.'; }
+      $('#repmsg').textContent = (await copyText(t)) ? 'Copied. Paste it in a post in the group.' : 'Copy the note above, then post it in the group.';
       window.open(GROUP_URL, '_blank', 'noopener'); }
   });
 
