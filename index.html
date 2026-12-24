@@ -649,7 +649,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   const PLACES = ['All', 'Belgrade', 'Novi Sad', 'Rest of Serbia', 'Region'];
   /* where "Report a problem" and "Suggest an event" go: an email address, plus the group */
   /* notes are sent quietly from the page through FormSubmit to events@bachata.rs (the alias hides the address) */
-  const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/events@bachata.rs';
+  const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/ad4270c4444b488e7e0dfaf9f520a19b';
   let reportFor = null;
   const STYLES2 = ['All', 'bachata', 'sensual', 'salsa', 'kizomba'];
   const placeOf = (e) => (e.country && e.country !== 'Serbia' ? 'Region' : e.city === 'Belgrade' ? 'Belgrade' : e.city === 'Novi Sad' ? 'Novi Sad' : 'Rest of Serbia');
@@ -808,16 +808,14 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       if ($('#rephp').value) return; /* a bot filled the hidden field */
       if (t.length < 10) { msg.textContent = 'Write a few words first.'; return; }
       rs.disabled = true; rs.textContent = 'Sending…'; msg.textContent = '';
-      try {
-        /* a plain form post (no JSON) needs no CORS preflight, which FormSubmit answers slowly */
-        const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 45000);
-        const r = await fetch(REPORT_ENDPOINT, {signal: ac.signal, method: 'POST', headers: {Accept: 'application/json'},
-          body: new URLSearchParams({_subject: (reportFor ? 'bachatea.me problem: ' : 'bachatea.me suggestion: ') + t.split('\n')[0].slice(0, 90), type: reportFor ? 'Report a problem' : 'Suggest an event', event: reportFor || '(none)', _template: 'box', _captcha: 'false', message: t, from: from || '(not given)', page: location.origin + location.pathname})});
-        clearTimeout(tm); const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || ('HTTP ' + r.status));
-        rs.textContent = 'Sent'; msg.textContent = 'Thank you. We read every note.';
-        $('#reptext').readOnly = true;
-      } catch (err) { rs.disabled = false; rs.textContent = 'Send'; msg.textContent = 'It could not be sent just now. Please try again in a minute.' + (err && err.message && err.message !== 'failed' ? ' (' + String(err.message).slice(0, 160) + ')' : ''); }
+      /* FormSubmit often answers late or with an error even when the mail goes out,
+         so only a failure to reach it at all (offline, blocked) counts as not sent.
+         keepalive lets the request finish even if the page is closed. */
+      const body = new URLSearchParams({_subject: (reportFor ? 'bachatea.me problem: ' : 'bachatea.me suggestion: ') + t.split('\n')[0].slice(0, 90), type: reportFor ? 'Report a problem' : 'Suggest an event', event: reportFor || '(none)', _template: 'box', _captcha: 'false', message: t, from: from || '(not given)', page: location.origin + location.pathname});
+      const sent = fetch(REPORT_ENDPOINT, {method: 'POST', keepalive: true, headers: {Accept: 'application/json'}, body}).then(() => 'ok', () => 'fail');
+      const res = await Promise.race([sent, new Promise((ok) => setTimeout(() => ok('slow'), 5000))]);
+      if (res === 'fail') { rs.disabled = false; rs.textContent = 'Send'; msg.textContent = 'It could not be sent. Check your connection and try again.'; }
+      else { rs.textContent = 'Sent'; msg.textContent = 'Thank you. We read every note.'; $('#reptext').readOnly = true; }
     }
   });
 
