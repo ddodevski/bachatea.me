@@ -648,8 +648,9 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 
   const PLACES = ['All', 'Belgrade', 'Novi Sad', 'Rest of Serbia', 'Region'];
   /* where "Report a problem" and "Suggest an event" go: an email address, plus the group */
-  /* notes are sent quietly from the page through FormSubmit to this address */
-  const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/events@bachata.rs';
+  /* notes are sent quietly from the page through FormSubmit to events@bachata.rs (the alias hides the address) */
+  const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/ad4270c4444b488e7e0dfaf9f520a19b';
+  let reportFor = null;
   const STYLES2 = ['All', 'bachata', 'sensual', 'salsa', 'kizomba'];
   const placeOf = (e) => (e.country && e.country !== 'Serbia' ? 'Region' : e.city === 'Belgrade' ? 'Belgrade' : e.city === 'Novi Sad' ? 'Novi Sad' : 'Rest of Serbia');
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -759,7 +760,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     try { history.replaceState(null, '', '#ev-' + e.id); } catch (err) {}
   };
   /* report a problem with an event, or suggest one: an editable note sent by email or posted in the group */
-  const openReport = (e) => { const link = location.origin + location.pathname + (e ? '#ev-' + e.id : '');
+  const openReport = (e) => { reportFor = e ? e.id : null; const link = location.origin + location.pathname + (e ? '#ev-' + e.id : '');
     const text = e ? `Problem with "${e.title}" (${timeText(e, true).replace(/&[^;]+;/g, '')}, ${[e.venue, e.city].filter(Boolean).join(', ')})\n${link}\n\nWhat's wrong: `
       : 'New event for bachatea.me\n\nName:\nDate and time:\nPlace:\nStyles:\nEntry:\nLink to the post or event:\n';
     dlg.innerHTML = `<button class="x" type="button" aria-label="Close" data-close>×</button><div class="db rep">
@@ -810,7 +811,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       try {
         const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 12000);
         const r = await fetch(REPORT_ENDPOINT, {signal: ac.signal, method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-          body: JSON.stringify({_subject: 'bachatea.me: ' + t.split('\n')[0].slice(0, 100), _template: 'box', _captcha: 'false', message: t, from: from || '(not given)', page: location.origin + location.pathname})});
+          body: JSON.stringify({_subject: (reportFor ? 'bachatea.me problem: ' : 'bachatea.me suggestion: ') + t.split('\n')[0].slice(0, 90), type: reportFor ? 'Report a problem' : 'Suggest an event', event: reportFor || '(none)', _template: 'box', _captcha: 'false', message: t, from: from || '(not given)', page: location.origin + location.pathname})});
         clearTimeout(tm); const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed');
         rs.textContent = 'Sent'; msg.textContent = 'Thank you. We read every note.';
