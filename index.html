@@ -649,7 +649,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   const PLACES = ['All', 'Belgrade', 'Novi Sad', 'Rest of Serbia', 'Region'];
   /* where "Report a problem" and "Suggest an event" go: an email address, plus the group */
   /* notes are sent quietly from the page through FormSubmit to events@bachata.rs (the alias hides the address) */
-  const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/ad4270c4444b488e7e0dfaf9f520a19b';
+  const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/events@bachata.rs';
   let reportFor = null;
   const STYLES2 = ['All', 'bachata', 'sensual', 'salsa', 'kizomba'];
   const placeOf = (e) => (e.country && e.country !== 'Serbia' ? 'Region' : e.city === 'Belgrade' ? 'Belgrade' : e.city === 'Novi Sad' ? 'Novi Sad' : 'Rest of Serbia');
