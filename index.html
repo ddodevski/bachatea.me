@@ -648,8 +648,8 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 
   const PLACES = ['All', 'Belgrade', 'Novi Sad', 'Rest of Serbia', 'Region'];
   /* where "Report a problem" and "Suggest an event" go: an email address, plus the group */
-  const CONTACT_EMAIL = '';
-  const GROUP_URL = 'https://www.facebook.com/share/g/1V5zUwfTvk/';
+  /* notes are sent quietly from the page through FormSubmit to this address */
+  const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/events@bachata.rs';
   const STYLES2 = ['All', 'bachata', 'sensual', 'salsa', 'kizomba'];
   const placeOf = (e) => (e.country && e.country !== 'Serbia' ? 'Region' : e.city === 'Belgrade' ? 'Belgrade' : e.city === 'Novi Sad' ? 'Novi Sad' : 'Rest of Serbia');
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -766,8 +766,10 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <h3>${e ? 'Report a problem' : 'Suggest an event'}</h3>
       <p class="meta">${e ? 'A wrong time, a new place, a cancelled night: tell us what changed.' : 'Fill in what you know. A link to the organizer\'s post helps most.'}</p>
       <label for="reptext">Your note</label><textarea id="reptext">${esc(text)}</textarea>
-      <div class="acts">${CONTACT_EMAIL ? `<button class="mini hot" type="button" data-repmail>Send by email</button>` : ''}
-      <button class="mini ${CONTACT_EMAIL ? '' : 'hot'}" type="button" data-repgroup>Copy and open the group</button></div>
+      <label for="repfrom">Your email or Instagram, if you'd like an answer (optional)</label>
+      <input id="repfrom" type="text" autocomplete="email" style="width:100%;min-height:44px;background:var(--bg2);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:0 12px;font:inherit;font-size:15px">
+      <input id="rephp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="acts"><button class="mini hot" type="button" data-repsend>Send</button></div>
       <p class="meta" id="repmsg" style="margin-top:8px"></p></div>`;
     try { if (!dlg.open) dlg.showModal(); } catch (err) { dlg.setAttribute('open', ''); }
     const ta = $('#reptext'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
@@ -800,11 +802,20 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     if (sh) shareEvent(sh, EV.find((x) => String(x.id) === sh.dataset.share));
     const om = ev.target.closest('[data-onmap]'); if (om) { closeDlg(); setView('map', om.dataset.onmap); $('#events').scrollIntoView(); }
     const rp = ev.target.closest('[data-report]'); if (rp) openReport(EV.find((x) => String(x.id) === rp.dataset.report));
-    if (ev.target.closest('[data-repmail]')) { const t = $('#reptext').value, subj = t.split('\n')[0].slice(0, 120);
-      location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(t); }
-    if (ev.target.closest('[data-repgroup]')) { const t = $('#reptext').value;
-      $('#repmsg').textContent = (await copyText(t)) ? 'Copied. Paste it in a post in the group.' : 'Copy the note above, then post it in the group.';
-      window.open(GROUP_URL, '_blank', 'noopener'); }
+    const rs = ev.target.closest('[data-repsend]');
+    if (rs && !rs.disabled) { const t = $('#reptext').value.trim(), from = $('#repfrom').value.trim(), msg = $('#repmsg');
+      if ($('#rephp').value) return; /* a bot filled the hidden field */
+      if (t.length < 10) { msg.textContent = 'Write a few words first.'; return; }
+      rs.disabled = true; rs.textContent = 'Sending…'; msg.textContent = '';
+      try {
+        const r = await fetch(REPORT_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+          body: JSON.stringify({_subject: 'bachatea.me: ' + t.split('\n')[0].slice(0, 100), _template: 'box', _captcha: 'false', message: t, from: from || '(not given)', page: location.origin + location.pathname})});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed');
+        rs.textContent = 'Sent'; msg.textContent = 'Thank you. We read every note.';
+        $('#reptext').readOnly = true;
+      } catch (err) { rs.disabled = false; rs.textContent = 'Send'; msg.textContent = 'It could not be sent just now. Please try again in a minute.'; }
+    }
   });
 
   /* map view: Leaflet and OpenStreetMap, loaded only when asked for */
