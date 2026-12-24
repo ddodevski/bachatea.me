@@ -764,7 +764,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     try { history.replaceState(null, '', '#ev-' + e.id); } catch (err) {}
   };
   /* report a problem with an event, or suggest one: an editable note sent by email or posted in the group */
-  const openReport = (e) => { const link = location.href.split('#')[0] + (e ? '#ev-' + e.id : '');
+  const openReport = (e) => { const link = location.origin + location.pathname + (e ? '#ev-' + e.id : '');
     const text = e ? `Problem with "${e.title}" (${timeText(e, true).replace(/&[^;]+;/g, '')}, ${[e.venue, e.city].filter(Boolean).join(', ')})\n${link}\n\nWhat's wrong: `
       : 'New event for bachatea.me\n\nName:\nDate and time:\nPlace:\nStyles:\nEntry:\nLink to the post or event:\n';
     dlg.innerHTML = `<button class="x" type="button" aria-label="Close" data-close>×</button><div class="db rep">
